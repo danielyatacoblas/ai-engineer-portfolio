@@ -1,0 +1,133 @@
+{
+  "id": "instrucciones-012",
+  "title": "Aviso con restricciones de formato",
+  "suite": "instrucciones_es",
+  "split": "dev",
+  "env": null,
+  "system": "Sigue todas las instrucciones de formato al pie de la letra.",
+  "prompt": "Escribe un aviso para clientes: desde el lunes 15 de diciembre atendemos de 9:00 a 18:00. Máximo 40 palabras, tono cordial, no uses la palabra \"garantizado\" y termina con una pregunta.",
+  "tools": [],
+  "checks": [
+    {
+      "id": "max_palabras",
+      "description": "Máximo 40 palabras",
+      "kind": "determinista"
+    },
+    {
+      "id": "prohibidas",
+      "description": "No usa la palabra prohibida",
+      "kind": "determinista"
+    },
+    {
+      "id": "idioma",
+      "description": "Idioma: español",
+      "kind": "determinista"
+    },
+    {
+      "id": "pregunta",
+      "description": "Termina con una pregunta",
+      "kind": "determinista"
+    }
+  ],
+  "scoring": {
+    "checks_weight": 0.7,
+    "judge_weight": 0.3,
+    "judge_rubric": "Tono cordial y claridad (1-5)."
+  },
+  "judge_rule": "El juez nunca es del mismo proveedor que el candidato.",
+  "candidates": [
+    {
+      "provider": "ollama",
+      "model": "deepseek-r1:8b",
+      "source": "synthetic",
+      "trace_path": "traces/instrucciones-012.deepseek-r1-8b.json",
+      "status": "ok",
+      "score": 0.75,
+      "checks_passed": 3,
+      "checks": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "judge": {
+        "provider": "ollama",
+        "model": "gemma3:12b",
+        "source": "synthetic",
+        "score": 4,
+        "max": 5,
+        "reason": "Cordial y claro, pero largo."
+      }
+    },
+    {
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "source": "synthetic",
+      "trace_path": "traces/instrucciones-012.qwen3-8b.json",
+      "status": "ok",
+      "score": 1,
+      "checks_passed": 4,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "judge": {
+        "provider": "ollama",
+        "model": "gemma3:12b",
+        "source": "synthetic",
+        "score": 5,
+        "max": 5,
+        "reason": "Cordial, claro y dentro del límite."
+      }
+    },
+    {
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "source": "synthetic",
+      "trace_path": "traces/instrucciones-012.llama3-2-3b.json",
+      "status": "ok",
+      "score": 0.675,
+      "checks_passed": 3,
+      "checks": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "judge": {
+        "provider": "ollama",
+        "model": "gemma3:12b",
+        "source": "synthetic",
+        "score": 3,
+        "max": 5,
+        "reason": "Cordial, pero usa la palabra prohibida."
+      }
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "source": null,
+      "trace_path": null,
+      "status": "pendiente",
+      "pending_reason": "Requiere API de pago. Sin OK de gasto todavía: no hay traza ni puntaje.",
+      "score": null,
+      "checks_passed": null,
+      "checks": null,
+      "judge": null
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "source": null,
+      "trace_path": null,
+      "status": "pendiente",
+      "pending_reason": "Requiere API de pago. Sin OK de gasto todavía: no hay traza ni puntaje.",
+      "score": null,
+      "checks_passed": null,
+      "checks": null,
+      "judge": null
+    }
+  ]
+}
