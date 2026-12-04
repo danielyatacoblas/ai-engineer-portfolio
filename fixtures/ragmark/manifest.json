@@ -1,0 +1,57 @@
+{
+  "project": "ragmark",
+  "version": "0.1.0",
+  "generated_at": "2026-12-03T00:00:00Z",
+  "repo_url": "https://github.com/danielyatacoblas/ragmark",
+  "items": [
+    {
+      "id": "corpus",
+      "title": "Corpus de ejemplo (12 documentos, CC0)",
+      "kind": "corpus",
+      "path": "corpus/LICENSE.md",
+      "source": "synthetic"
+    },
+    {
+      "id": "bm25",
+      "title": "Índice BM25 (36 chunks)",
+      "kind": "index",
+      "path": "index/bm25.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "vectors",
+      "title": "Embeddings fake:256",
+      "kind": "index",
+      "path": "index/vectors.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "queries",
+      "title": "10 consultas con respuesta y citas",
+      "kind": "queries",
+      "path": "queries.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "bench",
+      "title": "Benchmark por configuración",
+      "kind": "bench",
+      "path": "bench.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "ragmark-q01",
+      "title": "RAG híbrido: ¿Cuántos días tengo para devolver un producto?",
+      "kind": "trace",
+      "path": "traces/ragmark-q01.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "ragmark-q03",
+      "title": "RAG híbrido: Me llegó la licuadora rota, ¿qué hago?",
+      "kind": "trace",
+      "path": "traces/ragmark-q03.json",
+      "source": "synthetic"
+    }
+  ]
+}

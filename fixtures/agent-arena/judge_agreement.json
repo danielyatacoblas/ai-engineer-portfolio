@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-03T12:00:00Z",
+  "source": "synthetic",
+  "judge": {
+    "provider": "ollama",
+    "model": "gemma3:12b",
+    "source": "synthetic"
+  },
+  "labels": {
+    "source": "synthetic",
+    "labeler": "etiquetas de ejemplo",
+    "note": "Las etiquetas reales salen de `arena label`: muestra estratificada, a ciegas, sin ver el puntaje del juez."
+  },
+  "threshold": 0.6,
+  "n": 60,
+  "agreement": 0.82,
+  "kappa": 0.64,
+  "ci95": [
+    0.45,
+    0.8
+  ],
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 7,
+    "method": "percentil"
+  },
+  "by_suite": [
+    {
+      "suite": "agente",
+      "n": 15,
+      "kappa": 0.71,
+      "ci95": [
+        0.42,
+        0.93
+      ]
+    },
+    {
+      "suite": "extraccion_json",
+      "n": 15,
+      "kappa": 0.78,
+      "ci95": [
+        0.51,
+        1
+      ]
+    },
+    {
+      "suite": "rag_simple",
+      "n": 15,
+      "kappa": 0.62,
+      "ci95": [
+        0.3,
+        0.88
+      ]
+    },
+    {
+      "suite": "instrucciones_es",
+      "n": 15,
+      "kappa": 0.44,
+      "ci95": [
+        0.1,
+        0.74
+      ]
+    }
+  ],
+  "position_inconsistency": {
+    "pairs": 40,
+    "flipped": 6,
+    "rate": 0.15,
+    "note": "Pares A/B y B/A con semilla; si el veredicto cambia con el orden, cuenta como empate."
+  },
+  "length_correlation": {
+    "method": "spearman",
+    "rho": 0.31,
+    "ci95": [
+      0.06,
+      0.52
+    ],
+    "n": 60,
+    "note": "Correlación positiva: el juez tiende a premiar respuestas largas."
+  }
+}

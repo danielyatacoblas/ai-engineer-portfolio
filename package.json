@@ -2,25 +2,46 @@
   "name": "portafolio-hub",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync-demos": "node scripts/sync-demos.ts",
+    "check-demos": "node scripts/sync-demos.ts --check",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "record-demo": "node scripts/record-demo.ts",
+    "check-repos": "node scripts/check-repos.ts",
+    "capture-screens": "node scripts/capture-screens.ts"
   },
   "dependencies": {
+    "ajv": "^8.20.0",
+    "mermaid": "^12.4.1",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "playwright-core": "^1.65.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "license": "Apache-2.0",
+  "description": "Portfolio platform that runs the demos of four open-source AI engineering projects in the browser.",
+  "author": "danielyatacoblas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danielyatacoblas/portafolio-hub"
   }
 }

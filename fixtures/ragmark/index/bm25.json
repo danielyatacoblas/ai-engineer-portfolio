@@ -1,0 +1,358 @@
+{
+  "format": "ragmark-bm25/1",
+  "k1": 1.2,
+  "b": 0.75,
+  "stopwords": [
+    "a",
+    "al",
+    "algo",
+    "ante",
+    "antes",
+    "aqui",
+    "asi",
+    "cada",
+    "como",
+    "con",
+    "contra",
+    "cual",
+    "cuales",
+    "cuando",
+    "cuanto",
+    "cuantos",
+    "cuanta",
+    "cuantas",
+    "de",
+    "del",
+    "desde",
+    "donde",
+    "durante",
+    "e",
+    "el",
+    "ella",
+    "ellas",
+    "ellos",
+    "en",
+    "entre",
+    "era",
+    "es",
+    "esa",
+    "esas",
+    "ese",
+    "eso",
+    "esos",
+    "esta",
+    "estan",
+    "estas",
+    "este",
+    "esto",
+    "estos",
+    "fue",
+    "ha",
+    "han",
+    "hay",
+    "la",
+    "las",
+    "le",
+    "les",
+    "lo",
+    "los",
+    "mas",
+    "me",
+    "mi",
+    "mis",
+    "mucho",
+    "muy",
+    "ni",
+    "nos",
+    "o",
+    "os",
+    "otra",
+    "otro",
+    "para",
+    "pero",
+    "poco",
+    "por",
+    "porque",
+    "puede",
+    "puedo",
+    "que",
+    "quien",
+    "se",
+    "ser",
+    "si",
+    "sobre",
+    "son",
+    "su",
+    "sus",
+    "tambien",
+    "te",
+    "tengo",
+    "tiene",
+    "tu",
+    "tus",
+    "u",
+    "un",
+    "una",
+    "unas",
+    "uno",
+    "unos",
+    "y",
+    "ya",
+    "yo"
+  ],
+  "tokenizer": "minúsculas, NFKD, sin marcas diacríticas, \\w+, sin stopwords",
+  "chunks": [
+    {
+      "id": "atencion.md#canales",
+      "doc_id": "atencion.md",
+      "title": "Atención al cliente",
+      "section": "Canales",
+      "text": "Atendemos por chat en la web de lunes a sábado de 9 a. m. a 9 p. m., y por correo todos los días. El chat responde en minutos; el correo, en un máximo de 24 horas hábiles."
+    },
+    {
+      "id": "atencion.md#libro-de-reclamaciones",
+      "doc_id": "atencion.md",
+      "title": "Atención al cliente",
+      "section": "Libro de reclamaciones",
+      "text": "Puedes registrar un reclamo o una queja en el libro de reclamaciones virtual de la web. Respondemos por escrito en un máximo de 15 días hábiles."
+    },
+    {
+      "id": "atencion.md#datos-utiles-para-el-chat",
+      "doc_id": "atencion.md",
+      "title": "Atención al cliente",
+      "section": "Datos útiles para el chat",
+      "text": "Ten a mano el número de pedido y el correo con el que compraste. Así el asesor encuentra tu caso más rápido."
+    },
+    {
+      "id": "cambios.md#plazo-para-cambiar",
+      "doc_id": "cambios.md",
+      "title": "Cambios de talla, color o modelo",
+      "section": "Plazo para cambiar",
+      "text": "Puedes cambiar un producto por otra talla, color o modelo dentro de los 15 días calendario desde la entrega. El producto debe estar sin uso y con etiquetas."
+    },
+    {
+      "id": "cambios.md#costo-del-cambio",
+      "doc_id": "cambios.md",
+      "title": "Cambios de talla, color o modelo",
+      "section": "Costo del cambio",
+      "text": "El primer cambio de cada pedido es gratis. A partir del segundo cambio se cobra el costo de envío vigente."
+    },
+    {
+      "id": "cambios.md#diferencia-de-precio",
+      "doc_id": "cambios.md",
+      "title": "Cambios de talla, color o modelo",
+      "section": "Diferencia de precio",
+      "text": "Si el nuevo producto cuesta más, pagas la diferencia. Si cuesta menos, la diferencia queda como saldo a favor en tu cuenta durante 6 meses."
+    },
+    {
+      "id": "comprobantes.md#comprobante-electronico",
+      "doc_id": "comprobantes.md",
+      "title": "Boletas y facturas",
+      "section": "Comprobante electrónico",
+      "text": "Todas las compras generan un comprobante electrónico que llega a tu correo al confirmar el pago. También puedes descargarlo desde Mi cuenta, Pedidos."
+    },
+    {
+      "id": "comprobantes.md#pedir-factura",
+      "doc_id": "comprobantes.md",
+      "title": "Boletas y facturas",
+      "section": "Pedir factura",
+      "text": "Si necesitas factura para tu empresa, elige Factura al pagar e ingresa el RUC y la razón social. Revisa los datos antes de confirmar."
+    },
+    {
+      "id": "comprobantes.md#cambiar-boleta-por-factura",
+      "doc_id": "comprobantes.md",
+      "title": "Boletas y facturas",
+      "section": "Cambiar boleta por factura",
+      "text": "Una vez emitida la boleta no se puede cambiar por factura. Si te equivocaste de datos, la tienda puede anular el comprobante solo dentro del mismo día de la compra."
+    },
+    {
+      "id": "datos-personales.md#uso-de-tus-datos",
+      "doc_id": "datos-personales.md",
+      "title": "Cuenta y datos personales",
+      "section": "Uso de tus datos",
+      "text": "Usamos tu nombre, dirección y teléfono solo para procesar pedidos, entregas y garantías. No vendemos ni alquilamos tus datos a terceros."
+    },
+    {
+      "id": "datos-personales.md#eliminar-la-cuenta",
+      "doc_id": "datos-personales.md",
+      "title": "Cuenta y datos personales",
+      "section": "Eliminar la cuenta",
+      "text": "Para eliminar tu cuenta y tus datos personales, entra a Mi cuenta, Privacidad, y elige Eliminar cuenta, o escribe al correo de privacidad. Conservamos los comprobantes de pago el tiempo que exige la ley tributaria."
+    },
+    {
+      "id": "datos-personales.md#plazo-de-respuesta",
+      "doc_id": "datos-personales.md",
+      "title": "Cuenta y datos personales",
+      "section": "Plazo de respuesta",
+      "text": "Respondemos las solicitudes de acceso, corrección o eliminación de datos en un máximo de 20 días hábiles."
+    },
+    {
+      "id": "devoluciones.md#plazo-y-condiciones",
+      "doc_id": "devoluciones.md",
+      "title": "Política de devoluciones",
+      "section": "Plazo y condiciones",
+      "text": "Tienes 30 días calendario desde la fecha de entrega para devolver un producto. El artículo debe estar sin uso, con sus etiquetas y en su empaque original, junto con la boleta o factura."
+    },
+    {
+      "id": "devoluciones.md#productos-sin-devolucion",
+      "doc_id": "devoluciones.md",
+      "title": "Política de devoluciones",
+      "section": "Productos sin devolución",
+      "text": "No aceptamos devoluciones de ropa interior, productos personalizados ni software o tarjetas de regalo ya activadas. Los alimentos y productos de higiene solo se devuelven si llegaron con fallas de fábrica."
+    },
+    {
+      "id": "devoluciones.md#reembolso",
+      "doc_id": "devoluciones.md",
+      "title": "Política de devoluciones",
+      "section": "Reembolso",
+      "text": "Cuando el producto devuelto llega a nuestro almacén y pasa la revisión, emitimos el reembolso al mismo medio de pago en un plazo de 5 a 10 días hábiles. Si pagaste contra entrega, el reembolso se hace por transferencia a la cuenta que indiques."
+    },
+    {
+      "id": "envios.md#lima-metropolitana",
+      "doc_id": "envios.md",
+      "title": "Envíos y plazos de entrega",
+      "section": "Lima Metropolitana",
+      "text": "Los pedidos confirmados antes de las 2 p. m. se entregan en 24 a 48 horas hábiles. El costo de envío es de S/ 12 por pedido."
+    },
+    {
+      "id": "envios.md#provincias",
+      "doc_id": "envios.md",
+      "title": "Envíos y plazos de entrega",
+      "section": "Provincias",
+      "text": "Enviamos a todo el país por courier. La entrega tarda de 3 a 7 días hábiles según el destino, y el costo se calcula en el carrito según el peso y la ciudad."
+    },
+    {
+      "id": "envios.md#envio-gratis",
+      "doc_id": "envios.md",
+      "title": "Envíos y plazos de entrega",
+      "section": "Envío gratis",
+      "text": "El envío es gratis en Lima Metropolitana para compras desde S/ 199. En provincias el envío gratis solo aplica durante campañas anunciadas en la web; fuera de ellas siempre se cobra."
+    },
+    {
+      "id": "garantia.md#cobertura",
+      "doc_id": "garantia.md",
+      "title": "Garantía de productos",
+      "section": "Cobertura",
+      "text": "Los productos electrónicos y electrodomésticos tienen 12 meses de garantía contra defectos de fábrica. Los accesorios, como cables, fundas y cargadores, tienen 6 meses."
+    },
+    {
+      "id": "garantia.md#que-no-cubre-la-garantia",
+      "doc_id": "garantia.md",
+      "title": "Garantía de productos",
+      "section": "Qué no cubre la garantía",
+      "text": "La garantía no cubre golpes, caídas, contacto con líquidos, desgaste normal por uso ni reparaciones hechas por terceros. Tampoco cubre la pérdida de datos guardados en el equipo."
+    },
+    {
+      "id": "garantia.md#como-usar-la-garantia",
+      "doc_id": "garantia.md",
+      "title": "Garantía de productos",
+      "section": "Cómo usar la garantía",
+      "text": "Lleva el producto a la tienda o solicita el recojo desde tu cuenta. El servicio técnico entrega un diagnóstico en un máximo de 10 días hábiles y decide si repara, cambia o reembolsa el producto."
+    },
+    {
+      "id": "pagos.md#opciones-disponibles",
+      "doc_id": "pagos.md",
+      "title": "Medios de pago",
+      "section": "Opciones disponibles",
+      "text": "Aceptamos tarjetas de crédito y débito Visa y Mastercard, pagos con billetera digital mediante código QR y transferencia bancaria. Las transferencias se confirman en un máximo de 24 horas."
+    },
+    {
+      "id": "pagos.md#pago-contra-entrega",
+      "doc_id": "pagos.md",
+      "title": "Medios de pago",
+      "section": "Pago contra entrega",
+      "text": "El pago contra entrega solo está disponible en Lima Metropolitana para pedidos de hasta S/ 500. Puedes pagar en efectivo o con tarjeta al repartidor."
+    },
+    {
+      "id": "pagos.md#cuotas-sin-intereses",
+      "doc_id": "pagos.md",
+      "title": "Medios de pago",
+      "section": "Cuotas sin intereses",
+      "text": "Con tarjetas de crédito de bancos participantes puedes pagar en 3 o 6 cuotas sin intereses en compras desde S/ 300. El banco puede cobrar comisiones propias que no dependen de la tienda."
+    },
+    {
+      "id": "pedidos.md#estados-del-pedido",
+      "doc_id": "pedidos.md",
+      "title": "Seguimiento y cancelación de pedidos",
+      "section": "Estados del pedido",
+      "text": "Tu pedido pasa por los estados recibido, pagado, en preparación, despachado y entregado. Cuando se despacha recibes un código de seguimiento por correo."
+    },
+    {
+      "id": "pedidos.md#cancelar-un-pedido",
+      "doc_id": "pedidos.md",
+      "title": "Seguimiento y cancelación de pedidos",
+      "section": "Cancelar un pedido",
+      "text": "Puedes cancelar un pedido pagado desde Mi cuenta mientras esté en estado recibido, pagado o en preparación. El reembolso sigue los mismos plazos que una devolución."
+    },
+    {
+      "id": "pedidos.md#pedido-ya-despachado",
+      "doc_id": "pedidos.md",
+      "title": "Seguimiento y cancelación de pedidos",
+      "section": "Pedido ya despachado",
+      "text": "Si el pedido ya fue despachado no se puede cancelar. En ese caso recíbelo y solicita la devolución dentro del plazo de 30 días."
+    },
+    {
+      "id": "producto-danado.md#reportar-el-problema",
+      "doc_id": "producto-danado.md",
+      "title": "Producto dañado o incompleto",
+      "section": "Reportar el problema",
+      "text": "Si el producto llegó roto, abollado o le faltan piezas, repórtalo dentro de las 48 horas siguientes a la entrega desde Mi cuenta o por chat. Adjunta fotos del producto, del empaque y de la etiqueta del envío."
+    },
+    {
+      "id": "producto-danado.md#que-hacemos",
+      "doc_id": "producto-danado.md",
+      "title": "Producto dañado o incompleto",
+      "section": "Qué hacemos",
+      "text": "Revisamos el caso en un día hábil. Si se confirma el daño, enviamos un reemplazo sin costo o, si no hay stock, reembolsamos el total del producto y del envío."
+    },
+    {
+      "id": "producto-danado.md#pasado-el-plazo",
+      "doc_id": "producto-danado.md",
+      "title": "Producto dañado o incompleto",
+      "section": "Pasado el plazo",
+      "text": "Los reportes hechos después de 48 horas se atienden como garantía y requieren diagnóstico del servicio técnico."
+    },
+    {
+      "id": "puntos.md#como-se-acumulan",
+      "doc_id": "puntos.md",
+      "title": "Programa de puntos",
+      "section": "Cómo se acumulan",
+      "text": "Ganas 1 punto por cada S/ 10 de compra, sin contar el costo de envío. Los puntos se cargan cuando el pedido figura como entregado."
+    },
+    {
+      "id": "puntos.md#vencimiento",
+      "doc_id": "puntos.md",
+      "title": "Programa de puntos",
+      "section": "Vencimiento",
+      "text": "Los puntos vencen a los 12 meses de haberse ganado. Los que estén por vencer se muestran en Mi cuenta con 30 días de anticipación."
+    },
+    {
+      "id": "puntos.md#canje",
+      "doc_id": "puntos.md",
+      "title": "Programa de puntos",
+      "section": "Canje",
+      "text": "Puedes canjear puntos desde 500 puntos acumulados; cada 100 puntos equivalen a S/ 5 de descuento. Los puntos no se pueden cambiar por dinero."
+    },
+    {
+      "id": "recojo-en-tienda.md#como-funciona",
+      "doc_id": "recojo-en-tienda.md",
+      "title": "Recojo en tienda",
+      "section": "Cómo funciona",
+      "text": "Elige la opción recojo en tienda al pagar. Te avisamos por correo y SMS cuando el pedido esté listo, normalmente en 2 a 4 horas."
+    },
+    {
+      "id": "recojo-en-tienda.md#que-necesitas-llevar",
+      "doc_id": "recojo-en-tienda.md",
+      "title": "Recojo en tienda",
+      "section": "Qué necesitas llevar",
+      "text": "Presenta tu documento de identidad y el número de pedido. Si otra persona recoge por ti, debe llevar su documento, una copia del tuyo y una autorización simple firmada por el titular de la compra."
+    },
+    {
+      "id": "recojo-en-tienda.md#plazo-para-recoger",
+      "doc_id": "recojo-en-tienda.md",
+      "title": "Recojo en tienda",
+      "section": "Plazo para recoger",
+      "text": "Guardamos el pedido durante 7 días calendario. Si no lo recoges en ese plazo, se cancela y se reembolsa el pago."
+    }
+  ]
+}
