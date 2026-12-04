@@ -253,7 +253,7 @@ npm run record-demo                   # demo video and GIF (needs a running buil
 
 **Flow:** `feature/*` → `develop` → `staging` → `main` → version tag on `main`, with merge commits so the history shows each step.
 
-Real history of v0.1.0:
+Real history up to v0.1.1:
 
 ```mermaid
 gitGraph
@@ -330,6 +330,14 @@ gitGraph
    merge develop
    checkout main
    merge staging tag: "v0.1.0"
+   branch hotfix/ci-typegen
+   commit id: "CI: generate route types before tsc"
+   checkout main
+   merge hotfix/ci-typegen tag: "v0.1.1"
+   checkout staging
+   merge hotfix/ci-typegen
+   checkout develop
+   merge hotfix/ci-typegen
 ```
 
 ### How to contribute
