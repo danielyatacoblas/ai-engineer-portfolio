@@ -9,6 +9,8 @@ All notable changes to this project are documented here. Format based on Keep a 
 - `src/data/repos.ts`: single source of truth for repository links; `npm run check-repos` compares it with GitHub.
 - `docs/LOCAL-DEMO.md`: how to run, check and record the platform locally.
 
+- Agent Arena demo runs on the project's real export: leaderboard with model family and judge, ACE before/after labeled not conclusive with its 8 rules as unapproved proposals, judge agreement pending human labels, paid providers pending.
+
 ### Changed
 - Data contract: `source` is required on traces and optional on project files (schema, YAML examples).
 - Demo video and screenshots recorded again with the real Agent Forge export.
