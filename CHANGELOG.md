@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format based on Keep a 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-04
+
+### Fixed
+- CI typecheck failed on a clean checkout: `npm run typecheck` now runs `next typegen` before `tsc`, so the route types (`PageProps`, `LayoutProps`) exist.
+- GitHub Actions moved to `actions/checkout@v5` and `actions/setup-node@v5` (Node 20 actions are deprecated).
+
 ## [0.1.0] - 2026-12-04
 
 ### Added
