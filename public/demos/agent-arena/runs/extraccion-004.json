@@ -1,0 +1,223 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "",
+          "name": "json_schema",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "emisor",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "fecha",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "moneda",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "total",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 546271.356,
+        "tokens_total": 1730,
+        "ttft_ms": 520489.388
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/588e9c6b57ab.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 0.6,
+      "checks": [
+        {
+          "detail": "$.total: se esperaba number",
+          "name": "json_schema",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "emisor",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "fecha",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "moneda",
+          "passed": true
+        },
+        {
+          "detail": "total: obtenido 225,40, esperado 1250.4",
+          "name": "total",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 22148.716,
+        "tokens_total": 281,
+        "ttft_ms": 11454.628
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": false,
+      "score": 0.6,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/3f0d01af7380.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "",
+          "name": "json_schema",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "emisor",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "fecha",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "moneda",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "total",
+          "passed": true
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 244094.207,
+        "tokens_total": 2425,
+        "ttft_ms": 416.32
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 1.0,
+      "source": "ollama:qwen3:4b",
+      "status": "truncated",
+      "trace_path": "traces/030b7d83fcb0.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 0.0,
+      "checks": [
+        {
+          "detail": "no se encontró un objeto o arreglo JSON en la respuesta",
+          "name": "json_schema",
+          "passed": false
+        },
+        {
+          "detail": "no se encontró un objeto o arreglo JSON en la respuesta",
+          "name": "emisor",
+          "passed": false
+        },
+        {
+          "detail": "no se encontró un objeto o arreglo JSON en la respuesta",
+          "name": "fecha",
+          "passed": false
+        },
+        {
+          "detail": "no se encontró un objeto o arreglo JSON en la respuesta",
+          "name": "moneda",
+          "passed": false
+        },
+        {
+          "detail": "no se encontró un objeto o arreglo JSON en la respuesta",
+          "name": "total",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 388966.146,
+        "tokens_total": 2268,
+        "ttft_ms": 8219.28
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.0,
+      "source": "ollama:qwen3:4b",
+      "status": "truncated",
+      "trace_path": "traces/b4f3bd1dea5b.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "Recibí la factura de Imprenta Quilla S.A. del 28 de noviembre de 2026, RUC 20111222333.\nEl monto total fue de mil doscientos cincuenta soles con cuarenta céntimos.\n",
+  "split": "test",
+  "suite": "extraccion",
+  "task_id": "extraccion-004",
+  "title": "extraccion-004 · suite extraccion"
+}
