@@ -46,7 +46,7 @@ async function main() {
   await shot(desk, "home");
 
   await open(desk, "/proyectos/agent-forge");
-  await desk.getByRole("button", { name: /inv[aá]lido/i }).first().click();
+  await desk.getByRole("button", { name: /misspelled|inv[aá]lido/i }).first().click();
   await top(desk, "#forge-editor", 150);
   await shot(desk, "agent-forge");
 
