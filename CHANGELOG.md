@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Format based on Keep a 
 
 ## [Unreleased]
 
+### Added
+- Agent Forge demo runs on the project's real export: 10 `agent.yaml` examples, 4 traces from `ollama:qwen3:4b`, and the paid providers listed as pending.
+- `src/data/repos.ts`: single source of truth for repository links; `npm run check-repos` compares it with GitHub.
+- `docs/LOCAL-DEMO.md`: how to run, check and record the platform locally.
+
+### Changed
+- Data contract: `source` is required on traces and optional on project files (schema, YAML examples).
+- Demo video and screenshots recorded again with the real Agent Forge export.
+
 ## [0.1.1] - 2026-12-04
 
 ### Fixed

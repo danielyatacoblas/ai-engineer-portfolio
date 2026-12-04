@@ -110,7 +110,7 @@ flowchart LR
 |---|---|---|
 | Data contract | `src/lib/contract.ts` | Types for `manifest.json` and traces, `source` classification, "pending real run" rule, validation |
 | Demo data loader | `src/lib/demo-data.ts` | Reads `public/demos/<slug>/` at build time with `"use cache"` |
-| Project catalog | `src/lib/projects.ts`, `src/lib/published.json` | Pitch, stack, Mermaid source, repository and whether it is public |
+| Project catalog | `src/lib/projects.ts`, `src/data/repos.ts` | Pitch, stack and Mermaid source; `repos.ts` is the single source of truth for each repository and whether it is published |
 | Shared UI | `src/components/` | Header, footer, theme toggle, `TraceViewer`, `SourceBadge`, `DataNotice`, `MermaidDiagram` |
 | Demos | `src/components/demos/<slug>/`, `src/lib/<slug>/` | One server component per demo, client components, pure logic, adapters from each project's export format, tests |
 | Sync | `scripts/sync-demos.ts`, `scripts/validate-demo-dir.ts` | Copies exports and videos, validates them against the contract |
@@ -150,7 +150,7 @@ ai-engineer-portfolio/
 - **Cache Components + prerendering:** every page is static HTML; demo data is read once at build.
 - **Mermaid without runtime JavaScript:** diagrams are rendered to SVG with CSS variables as colors, so one file works in light and dark mode. A test fails if an SVG no longer matches its source.
 - **Adapters per project:** the UI keeps one internal shape per demo and adapts each project's real export to it, so fixtures and real exports both work.
-- **Repository links only when real:** `npm run check-repos` asks GitHub which project repositories are public; until then the page says "próximamente".
+- **Repository links only when real:** each project page links its repository only when `published` is `true` in `src/data/repos.ts`; otherwise it says "próximamente". `npm run check-repos` compares that file with GitHub.
 
 ### Security & privacy
 
@@ -188,7 +188,7 @@ Deploying to Vercel needs the owner's login (`npx vercel login`) and approval. C
 |---|---|
 | `npm run lint` (ESLint, Next.js core web vitals + TypeScript) | No issues (2026-12-04) |
 | `npm run typecheck` | No errors (2026-12-04) |
-| `npm test` (Vitest) | 177 passing in 14 files (2026-12-04) |
+| `npm test` (Vitest) | 188 passing in 15 files (2026-12-04) |
 | `npm run check-demos` | 4 / 4 demos meet the data contract |
 | `npm run build` | Succeeds with no warnings |
 | CI | Lint, typecheck, tests, contract check and build on every push to `main`, `staging`, `develop` and every pull request; a second job builds the Docker image and smoke-tests two pages |
@@ -201,12 +201,13 @@ Deploying to Vercel needs the owner's login (`npx vercel login`) and approval. C
 
 | Measure | Result | Source |
 |---|---|---|
+| Agent Forge validator in the browser vs. the project's own validation | Same valid / invalid verdict on all 10 exported `agent.yaml` examples | `src/lib/agent-forge/adapt.test.ts` on the real export |
 | ragmark live search vs. the project's recorded queries | 30 / 30 queries with the same top-5 and the same BM25, vector and RRF scores | `src/lib/ragmark/adapt.test.ts` on the real export |
 | Lighthouse, desktop | 98-100 in performance, accessibility, best practices and SEO on all pages | Lighthouse 12, local production build, 2026-12-04 |
 | Lighthouse, mobile | Accessibility 100, best practices 96-100, SEO 100; performance 80-97 | Same runs; the machine was at 90-100 % CPU, re-check on the deployed site |
 | Layout | No horizontal scroll at 360, 390 and 1440 px on any page | Checked in the browser, 2026-12-04 |
 
-Current data origin: ragmark and Bot Gateway show their projects' real exports; Agent Forge and Agent Arena show synthetic fixtures until their exports meet the contract.
+Current data origin: Agent Forge, ragmark and Bot Gateway show their projects' real exports; Agent Arena shows synthetic fixtures until its export arrives.
 
 ## 10. Try it
 
@@ -227,16 +228,18 @@ Other commands:
 npm run sync-demos                    # copy exports from ../portafolio-<slug>/demo/export (or fixtures)
 npm run sync-demos -- --slug ragmark  # one project only
 npm run check-demos                   # validate public/demos against the contract
-npm run check-repos                   # mark which project repositories are public (uses gh)
+npm run check-repos                   # compare src/data/repos.ts with GitHub (uses gh, changes nothing)
 npm run capture-screens               # README screenshots (needs a running build)
 npm run record-demo                   # demo video and GIF (needs a running build and ffmpeg)
 ```
+
+Step-by-step local guide, tested: [`docs/LOCAL-DEMO.md`](docs/LOCAL-DEMO.md).
 
 `public/demos/` is committed because the host has no access to sibling folders: never run `sync-demos` in the deploy build. To change a diagram, edit its Mermaid text in `src/lib/projects.ts`, open `/dev/diagramas` in development and click "Guardar en src/diagrams".
 
 ## 11. Roadmap
 
-- **v0.2:** real Agent Forge and Agent Arena exports; first Vercel deploy and Lighthouse on the live site; English version of the site.
+- **v0.2:** real Agent Arena export; first Vercel deploy and Lighthouse on the live site; English version of the site.
 - **v0.3:** one combined demo where Forge uses ragmark as a tool and Arena scores it; paid runs for Claude and Gemini once spending is approved.
 - **Known limitations:** free-text vector search in ragmark works only when the exported embedder can run in the browser; Bot Gateway's export uses a deterministic test double, so its channels show text-only replies.
 
@@ -369,6 +372,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 **AI Engineer Portfolio** es la plataforma que reúne cuatro proyectos open-source sobre agentes de IA y cuenta una sola historia: **crear** agentes (Agent Forge), darles **conocimiento** (ragmark), llevarlos a los **canales** (Bot Gateway) y **medirlos y mejorarlos** (Agent Arena). Cada proyecto tiene su página con pitch, arquitectura, stack, video y una demo que corre en el navegador, sin claves ni gasto.
 
 - **Honestidad de datos:** cada traza muestra su origen (`ollama:*`, `local:*`, `synthetic` o `live:*`). Claude y Gemini figuran como "pendiente de corrida real" hasta que haya una corrida pagada.
-- **Calidad:** 177 pruebas automáticas, lint y typecheck limpios, build sin warnings y CI en cada push.
+- **Calidad:** 188 pruebas automáticas, lint y typecheck limpios, build sin warnings y CI en cada push.
 - **Probarlo:** `npm install` y `npm run dev`, o `docker compose -f infra/docker-compose.yml up --build`.
-- **Pendiente:** primer despliegue en Vercel (falta el login del dueño), exports reales de Agent Forge y Agent Arena, y medir Lighthouse móvil en el sitio desplegado.
+- **Pendiente:** primer despliegue en Vercel (falta el login del dueño), export real de Agent Arena, y medir Lighthouse móvil en el sitio desplegado.
