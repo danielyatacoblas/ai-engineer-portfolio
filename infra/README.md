@@ -4,7 +4,7 @@ Everything here is a template: nothing is applied automatically.
 
 | File | Use |
 |---|---|
-| `Dockerfile` | Production image (Node 24, `next start`). No env vars or secrets needed. |
+| `Dockerfile` | Production image (Node 24, `next start`). No env vars or secrets needed. CI builds it and smoke-tests two pages. |
 | `docker-compose.yml` | Run the site locally with one command. |
 | `vercel.json` | Settings for Vercel Hobby (framework, build command, security headers). Copy it to the repo root before deploying if you want the headers. |
 
