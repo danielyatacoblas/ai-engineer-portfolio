@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Datos de demo: se copian tal cual desde fixtures o exports.
+    "public/**",
+    "fixtures/**",
   ]),
 ]);
 
