@@ -1,14 +1,108 @@
 "use client";
 
 import { SourceBadge } from "@/components/SourceBadge";
-import { fmtInterval, fmtNum, fmtPct, KAPPA_LABEL, kappaVerdict, type KappaLevel } from "@/lib/agent-arena/logic";
-import type { Interval, JudgeAgreement } from "@/lib/agent-arena/types";
-import { Pill, SectionHeader, type Tone } from "./ui";
+import {
+  fmtInterval,
+  fmtNum,
+  fmtPct,
+  judgeSummaryLabel,
+  KAPPA_LABEL,
+  kappaVerdict,
+  type KappaLevel,
+} from "@/lib/agent-arena/logic";
+import type { Interval, JudgeAgreement, JudgeSummary } from "@/lib/agent-arena/types";
+import { Pill, SectionHeader, SourceText, type Tone } from "./ui";
 
 const LEVEL_TONE: Record<KappaLevel, Tone> = { confiable: "ok", con_reserva: "warn", no_confiable: "bad" };
 const f2 = (n: number) => fmtNum(n, 2);
 
-export function JudgePanel({ judge, suiteLabel }: { judge: JudgeAgreement; suiteLabel: (id: string) => string }) {
+interface Props {
+  judge: JudgeAgreement | JudgeSummary;
+  suiteLabel: (id: string) => string;
+}
+
+/** Fixtures: auditoría completa por suite. Export real: resumen, quizá pendiente de etiquetas. */
+export function JudgePanel({ judge, suiteLabel }: Props) {
+  return judge.kind === "resumen" ? <JudgeSummaryPanel judge={judge} /> : <JudgeDetailPanel judge={judge} suiteLabel={suiteLabel} />;
+}
+
+const THRESHOLD = 0.6;
+
+function JudgeSummaryPanel({ judge }: { judge: JudgeSummary }) {
+  const pending = judge.status === "pendiente_etiquetas" || judge.kappa == null;
+  const label = judgeSummaryLabel(judge, THRESHOLD);
+  const level = !pending && judge.kappa != null ? kappaVerdict(judge.kappa, judge.ci95, THRESHOLD) : null;
+  const lc = judge.length_correlation;
+
+  return (
+    <section id="arena-juez" aria-labelledby="arena-juez-t" className="flex scroll-mt-20 flex-col gap-5">
+      <SectionHeader id="arena-juez-t" eyebrow="04 · Auditoría del juez" title="¿Se puede confiar en el juez?">
+        Kappa de Cohen entre el juez y etiquetas humanas a ciegas. Sin etiquetas no hay kappa: el juez queda sin validar y
+        sus puntajes se leen con cautela.
+      </SectionHeader>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+        <div className="card flex flex-col gap-4 p-4 sm:p-5">
+          <div>
+            <p className="eyebrow">Acuerdo con humanos</p>
+            {pending ? (
+              <p className="mt-1 font-mono text-2xl text-muted">κ sin calcular</p>
+            ) : (
+              <p className="mt-1 font-mono text-4xl tabular-nums">κ = {f2(judge.kappa!)}</p>
+            )}
+            <p className="mt-1 font-mono text-sm text-muted">
+              n = {judge.n} etiquetas humanas
+              {judge.ci95 ? ` · IC95 ${fmtInterval(judge.ci95, f2)}` : ""}
+              {judge.agreement != null ? ` · acuerdo bruto ${fmtPct(judge.agreement, 0)}` : ""}
+            </p>
+          </div>
+          <div>
+            <Pill tone={level ? LEVEL_TONE[level] : "warn"}>{label}</Pill>
+          </div>
+          <SourceText source={judge.source} />
+        </div>
+
+        <div className="card flex min-w-0 flex-col gap-4 p-4 sm:p-5 text-sm">
+          <div>
+            <p className="eyebrow mb-2">Modelos juez</p>
+            <ul className="flex flex-col gap-1.5">
+              {judge.judges.map((j) => (
+                <li key={`${j.provider}/${j.model}`} className="flex flex-wrap items-center gap-2">
+                  <code className="font-mono text-xs">{j.model}</code>
+                  <SourceBadge source={j.source ?? null} compact />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <dl className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
+            <div>
+              <dt className="eyebrow">Puntaje vs longitud</dt>
+              <dd className="mt-1 font-mono text-lg tabular-nums">{lc == null ? "—" : `Spearman ρ = ${f2(lc)}`}</dd>
+              {lc != null && Math.abs(lc) >= 0.5 ? (
+                <dd className="text-xs text-warn">posible sesgo de longitud: el juez premia respuestas largas</dd>
+              ) : null}
+            </div>
+            <div>
+              <dt className="eyebrow">Inconsistencia posicional</dt>
+              <dd className="mt-1 font-mono text-lg tabular-nums">
+                {judge.positional_inconsistency_rate == null ? "sin medir" : fmtPct(judge.positional_inconsistency_rate, 0)}
+              </dd>
+            </div>
+          </dl>
+          {judge.notes.length ? (
+            <ul className="flex list-disc flex-col gap-1 border-t border-border pt-4 pl-4 text-xs text-muted">
+              {judge.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function JudgeDetailPanel({ judge, suiteLabel }: { judge: JudgeAgreement; suiteLabel: (id: string) => string }) {
   const level = kappaVerdict(judge.kappa, judge.ci95, judge.threshold);
   const pi = judge.position_inconsistency;
   const lc = judge.length_correlation;

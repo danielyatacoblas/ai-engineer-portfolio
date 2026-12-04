@@ -1,4 +1,5 @@
 // Smoke test: la demo cliente renderiza con los fixtures y respeta la regla de pendientes.
+// Los fixtures pasan por normalizeArena, igual que en index.tsx (el export real se prueba en adapt.test.ts).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
@@ -6,24 +7,28 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ArenaDemo } from "@/components/demos/agent-arena/ArenaDemo";
 import type { Manifest, Trace } from "@/lib/contract";
-import type { AceReport, ArenaData, ArenaRun, JudgeAgreement, Leaderboard } from "./types";
+import { normalizeArena, runTracePaths } from "./adapt";
+import type { ArenaData } from "./types";
 
 const DIR = path.resolve(__dirname, "../../../fixtures/agent-arena");
 const read = <T>(rel: string): T => JSON.parse(readFileSync(path.join(DIR, rel), "utf8")) as T;
 
 function load(): ArenaData {
   const m = read<Manifest>("manifest.json");
-  const runs = m.items.filter((i) => i.kind === "run").map((i) => read<ArenaRun>(i.path));
-  const traces: Record<string, Trace> = {};
-  for (const r of runs) for (const c of r.candidates) if (c.trace_path) traces[c.trace_path] = read<Trace>(c.trace_path);
-  return {
+  const runs = m.items.filter((i) => i.kind === "run").map((i) => read<unknown>(i.path));
+  const traces: Record<string, unknown> = {};
+  for (const p of runs.flatMap(runTracePaths)) traces[p] = read<unknown>(p);
+  const data = normalizeArena({
     repoUrl: m.repo_url ?? "https://github.com/danielyatacoblas/agent-arena",
+    manifest: m,
     runs,
     traces,
-    leaderboard: read<Leaderboard>("leaderboard.json"),
-    ace: read<AceReport>("ace.json"),
-    judge: read<JudgeAgreement>("judge_agreement.json"),
-  };
+    leaderboard: read<unknown>("leaderboard.json"),
+    ace: read<unknown>("ace.json"),
+    judge: read<unknown>("judge_agreement.json"),
+  });
+  expect(data.format).toBe("fixture");
+  return data;
 }
 
 describe("ArenaDemo (SSR)", () => {

@@ -36,14 +36,25 @@ export function SectionHeader({ id, eyebrow, title, children }: { id: string; ey
   );
 }
 
-/** Nombre legible de un modelo: "deepseek-r1:8b" queda igual; se agrega el proveedor aparte. */
-export function ModelName({ provider, model }: { provider: string; model: string }) {
+/**
+ * Nombre legible de un modelo: "deepseek-r1:8b" queda igual; se agrega el proveedor aparte.
+ * `config` distingue variantes del mismo modelo (p. ej. "reglas ACE (8)").
+ */
+export function ModelName({ provider, model, config }: { provider: string; model: string; config?: string | null }) {
   return (
     <span className="flex min-w-0 flex-col">
-      <span className="truncate font-mono text-sm text-fg">{model}</span>
+      <span className="truncate font-mono text-sm text-fg" title={model}>
+        {model}
+      </span>
+      {config ? <span className="font-mono text-[11px] text-arena">+ {config}</span> : null}
       <span className="font-mono text-[11px] text-faint">{provider}</span>
     </span>
   );
+}
+
+/** Origen de un dato, siempre visible: `source: ollama:llama3.2:3b`. */
+export function SourceText({ source }: { source: string | null | undefined }) {
+  return <span className="break-all font-mono text-[10px] text-faint">source: {source ?? "—"}</span>;
 }
 
 export function suiteLabeler(suites: { id: string; label: string }[] | undefined) {

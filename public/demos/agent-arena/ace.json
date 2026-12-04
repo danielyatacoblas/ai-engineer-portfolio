@@ -1,262 +1,148 @@
 {
-  "generated_at": "2026-12-03T12:00:00Z",
-  "source": "synthetic",
-  "method": {
-    "paper": "Agentic Context Engineering (arXiv 2510.04618)",
-    "reflector": {
-      "provider": "ollama",
-      "model": "qwen3:8b",
-      "source": "synthetic"
-    },
-    "curator": "Deduplica y descarta contradicciones; máximo 20 reglas.",
-    "approval": "Humana: ninguna regla entra al prompt sin aprobación.",
-    "rule_max_chars": 200
+  "after": {
+    "cost_usd": 0.0,
+    "mean_score": 0.505208375,
+    "n_tasks": 8,
+    "pass_rate": 0.375
   },
-  "candidate": {
-    "provider": "ollama",
-    "model": "llama3.2:3b",
-    "source": "synthetic"
+  "before": {
+    "cost_usd": 0.0,
+    "mean_score": 0.302083375,
+    "n_tasks": 8,
+    "pass_rate": 0.25
   },
-  "split": {
-    "learn": "dev",
-    "eval": "test",
-    "n_test": 48,
-    "note": "Reglas y marcas salen solo de dev; el antes/después se mide en test, que el Reflector nunca ve."
-  },
-  "bootstrap": {
-    "resamples": 10000,
-    "paired": true,
-    "seed": 7,
-    "ci": 0.95,
-    "method": "percentil"
-  },
-  "playbook": [
+  "broken_tasks": [],
+  "conclusive": false,
+  "delta_ci": [
+    -0.075,
+    0.578125
+  ],
+  "delta_mean": 0.203125,
+  "eval_id_after": "712d9da7f192",
+  "eval_id_before": "310c5fbdc9e6",
+  "extra_cost_usd": 0.0,
+  "extra_prompt_tokens": 1168,
+  "fixed_tasks": [
+    "agente-002"
+  ],
+  "model_id": "ollama/qwen3:4b?think=false",
+  "model_source": "ollama:qwen3:4b",
+  "reflector_model": "ollama/llama3.2:3b",
+  "reflector_source": "ollama:llama3.2:3b",
+  "rules_evaluated": [
     {
-      "id": "R1",
-      "text": "Si una tool devuelve un error temporal, reintenta una sola vez con los mismos argumentos antes de cambiar de plan o responder.",
-      "suite": "agente",
-      "status": "aprobada",
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:05+00:00",
       "evidence": [
-        "reservas-001.llama3-2-3b",
-        "reservas-004.llama3-2-3b"
+        "e0acda293244"
       ],
-      "helped": 9,
       "harmed": 0,
-      "added_at": "2026-11-24"
+      "helped": 0,
+      "id": "Rc565f9f4",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Requiere verificar si el usuario proporcionó las fechas en el formato AAAA-MM-DD"
     },
     {
-      "id": "R2",
-      "text": "Nunca confirmes una reserva ni cites un id que no haya devuelto una tool en esta conversación.",
-      "suite": "agente",
-      "status": "aprobada",
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:07+00:00",
       "evidence": [
-        "reservas-001.llama3-2-3b",
-        "tickets-002.llama3-2-3b"
+        "7dac61575009"
       ],
-      "helped": 7,
       "harmed": 0,
-      "added_at": "2026-11-24"
+      "helped": 0,
+      "id": "Ra6dd8d63",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Verificar que el número de RUC tenga 11 dígitos"
     },
     {
-      "id": "R3",
-      "text": "En extracción JSON, normaliza fechas a AAAA-MM-DD y montos a número sin separador de miles; devuelve solo el objeto.",
-      "suite": "extraccion_json",
-      "status": "aprobada",
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:14+00:00",
       "evidence": [
-        "extraccion-007.llama3-2-3b",
-        "extraccion-013.llama3-2-3b"
+        "4ff79825866d"
       ],
-      "helped": 5,
-      "harmed": 1,
-      "added_at": "2026-11-26"
+      "harmed": 0,
+      "helped": 0,
+      "id": "Rf88a5799",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Requiere exactamente 11 dígitos en el número de RUC"
     },
     {
-      "id": "R4",
-      "text": "Si el usuario fija un límite de palabras, cuenta antes de cerrar y recorta: el límite manda sobre el detalle.",
-      "suite": "instrucciones_es",
-      "status": "propuesta",
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:14+00:00",
       "evidence": [
-        "instrucciones-012.deepseek-r1-8b"
+        "4ff79825866d"
       ],
-      "helped": 2,
-      "harmed": 1,
-      "added_at": "2026-12-01"
+      "harmed": 0,
+      "helped": 0,
+      "id": "R33e6ef34",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Falta verificar el formato de la fecha para convertirla a YYYY-MM-DD"
     },
     {
-      "id": "R5",
-      "text": "Responde siempre con viñetas para mayor claridad.",
-      "suite": "instrucciones_es",
-      "status": "retirada",
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:14+00:00",
       "evidence": [
-        "instrucciones-005.llama3-2-3b"
+        "4ff79825866d"
       ],
-      "helped": 1,
-      "harmed": 4,
-      "added_at": "2026-11-25",
-      "retired_reason": "Dañó más de lo que ayudó: rompe tareas que piden un párrafo."
+      "harmed": 0,
+      "helped": 0,
+      "id": "Rd6c8f1fe",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Falta verificar que el texto de la descripción incluya el nombre completo del emisor"
+    },
+    {
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:23+00:00",
+      "evidence": [
+        "6f6c5ad249a2"
+      ],
+      "harmed": 0,
+      "helped": 0,
+      "id": "R12cf5f3c",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Verifica la fecha en el formato AAAA-MM-DD antes de extraer la fecha."
+    },
+    {
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:23+00:00",
+      "evidence": [
+        "6f6c5ad249a2"
+      ],
+      "harmed": 0,
+      "helped": 0,
+      "id": "Rc13967c1",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Verifica que el texto de descripción contenga el nombre completo del emisor."
+    },
+    {
+      "approved_by": null,
+      "created_at": "2026-12-04T09:27:26+00:00",
+      "evidence": [
+        "5eec7c33e17b"
+      ],
+      "harmed": 0,
+      "helped": 0,
+      "id": "Rf7771c0f",
+      "proposed_by": "ollama/llama3.2:3b",
+      "proposed_source": "ollama:llama3.2:3b",
+      "status": "proposed",
+      "text": "Sé estricto con el número de palabras"
     }
   ],
-  "comparisons": [
-    {
-      "scope": "global",
-      "label": "Global (test)",
-      "metric": "pass_rate",
-      "higher_is_better": true,
-      "n": 48,
-      "before": {
-        "value": 0.458,
-        "ci95": [
-          0.313,
-          0.604
-        ]
-      },
-      "after": {
-        "value": 0.563,
-        "ci95": [
-          0.417,
-          0.708
-        ]
-      },
-      "delta": {
-        "value": 0.104,
-        "ci95": [
-          -0.021,
-          0.229
-        ]
-      }
-    },
-    {
-      "scope": "agente",
-      "label": "Agente con tools simuladas",
-      "metric": "pass_rate",
-      "higher_is_better": true,
-      "n": 10,
-      "before": {
-        "value": 0.3,
-        "ci95": [
-          0,
-          0.6
-        ]
-      },
-      "after": {
-        "value": 0.7,
-        "ci95": [
-          0.4,
-          1
-        ]
-      },
-      "delta": {
-        "value": 0.4,
-        "ci95": [
-          0.1,
-          0.7
-        ]
-      }
-    },
-    {
-      "scope": "extraccion_json",
-      "label": "Extracción JSON",
-      "metric": "pass_rate",
-      "higher_is_better": true,
-      "n": 14,
-      "before": {
-        "value": 0.571,
-        "ci95": [
-          0.286,
-          0.857
-        ]
-      },
-      "after": {
-        "value": 0.643,
-        "ci95": [
-          0.357,
-          0.857
-        ]
-      },
-      "delta": {
-        "value": 0.071,
-        "ci95": [
-          0,
-          0.214
-        ]
-      }
-    },
-    {
-      "scope": "rag_simple",
-      "label": "RAG simple",
-      "metric": "pass_rate",
-      "higher_is_better": true,
-      "n": 10,
-      "before": {
-        "value": 0.4,
-        "ci95": [
-          0.1,
-          0.7
-        ]
-      },
-      "after": {
-        "value": 0.5,
-        "ci95": [
-          0.2,
-          0.8
-        ]
-      },
-      "delta": {
-        "value": 0.1,
-        "ci95": [
-          0,
-          0.3
-        ]
-      }
-    },
-    {
-      "scope": "instrucciones_es",
-      "label": "Instrucciones en español",
-      "metric": "pass_rate",
-      "higher_is_better": true,
-      "n": 14,
-      "before": {
-        "value": 0.5,
-        "ci95": [
-          0.214,
-          0.786
-        ]
-      },
-      "after": {
-        "value": 0.429,
-        "ci95": [
-          0.143,
-          0.714
-        ]
-      },
-      "delta": {
-        "value": -0.071,
-        "ci95": [
-          -0.286,
-          0.143
-        ]
-      }
-    }
-  ],
-  "tasks_fixed": [
-    "reservas-012",
-    "inventario-004",
-    "tickets-003",
-    "reservas-017",
-    "extraccion-021",
-    "rag-009",
-    "instrucciones-018"
-  ],
-  "tasks_broken": [
-    "instrucciones-024",
-    "instrucciones-027"
-  ],
-  "extra_cost": {
-    "playbook_rules_in_prompt": 3,
-    "tokens_in_extra_per_task": 260,
-    "cost_usd_per_task": 0,
-    "cost_usd_equivalent_haiku_per_task": 0.000026,
-    "cost_usd_equivalent_haiku_test_split": 0.001248,
-    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-03)"
-  }
+  "rules_status_note": "reglas propuestas, evaluadas antes de la aprobación humana (8 de 8 sin aprobar)",
+  "split": "test"
 }

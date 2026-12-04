@@ -5,6 +5,7 @@ import { PendingRealRun } from "@/components/SourceBadge";
 import { formatMs, formatUsd } from "@/lib/contract";
 import {
   defaultDir,
+  fmtInterval,
   fmtNum,
   fmtPct,
   isRowPending,
@@ -15,7 +16,7 @@ import {
   type SortKey,
 } from "@/lib/agent-arena/logic";
 import type { JudgeAgreement, Leaderboard } from "@/lib/agent-arena/types";
-import { ModelName, Pill, SectionHeader } from "./ui";
+import { ModelName, Pill, SectionHeader, SourceText } from "./ui";
 
 const COLS: { key: SortKey; label: string; hint?: string; numeric: boolean }[] = [
   { key: "model", label: "Modelo", numeric: false },
@@ -28,10 +29,19 @@ const COLS: { key: SortKey; label: string; hint?: string; numeric: boolean }[] =
 
 const GLOBAL = "global";
 
-export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeAgreement | null }) {
+interface Props {
+  lb: Leaderboard;
+  judge: JudgeAgreement | null;
+  /** Columna inicial de orden (descendente). */
+  initialSort?: SortKey;
+}
+
+const f3 = (n: number) => fmtNum(n, 3);
+
+export function LeaderboardTable({ lb, judge, initialSort = "pass_rate" }: Props) {
   const [suite, setSuite] = useState(GLOBAL);
-  const [key, setKey] = useState<SortKey>("pass_rate");
-  const [dir, setDir] = useState<SortDir>("desc");
+  const [key, setKey] = useState<SortKey>(initialSort);
+  const [dir, setDir] = useState<SortDir>(defaultDir(initialSort));
 
   const rows = useMemo(() => {
     const src = suite === GLOBAL ? lb.overall : lb.rows.filter((r) => r.suite === suite);
@@ -58,8 +68,8 @@ export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeA
   return (
     <section id="arena-leaderboard" aria-labelledby="arena-leaderboard-t" className="flex scroll-mt-20 flex-col gap-5">
       <SectionHeader id="arena-leaderboard-t" eyebrow="02 · Leaderboard" title="Ranking por suite, con costo y latencia">
-        Ordena por cualquier columna. Las filas de Claude y Gemini quedan al final y sin números hasta tener trazas{" "}
-        <code className="font-mono">live:*</code>.
+        Ordena por cualquier columna. Las filas de proveedores de pago (Claude, Gemini, Vertex) quedan al final y sin
+        números hasta tener trazas <code className="font-mono">live:*</code>.
       </SectionHeader>
 
       <div role="group" aria-label="Filtrar por suite" className="flex flex-wrap gap-2">
@@ -89,7 +99,12 @@ export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeA
 
       {suiteInfo || suiteLevel ? (
         <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          {suiteInfo ? <span>Verificación: {suiteInfo.verification}.</span> : null}
+          {suiteInfo?.verification ? <span>Verificación: {suiteInfo.verification}.</span> : null}
+          {suiteInfo && !suiteInfo.verification ? (
+            <span>
+              {suiteInfo.n_tasks} tareas en esta suite; pass rate, costo y latencia recalculados desde las corridas.
+            </span>
+          ) : null}
           {suiteLevel && suiteKappa ? (
             <Pill tone={suiteLevel === "no_confiable" ? "bad" : suiteLevel === "con_reserva" ? "warn" : "ok"}>
               {KAPPA_LABEL[suiteLevel]} · κ {fmtNum(suiteKappa.kappa, 2)}
@@ -140,17 +155,34 @@ export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeA
             <tbody>
               {rows.map(({ r, pending, rank }) => {
                 return (
-                  <tr key={`${r.provider}:${r.model}`} className="border-b border-border/60 last:border-0">
-                    <td className="px-3 py-2.5 font-mono text-faint">{rank ?? "—"}</td>
-                    <th scope="row" className="px-3 py-2.5 text-left font-normal">
-                      <ModelName provider={r.provider} model={r.model} />
+                  <tr key={`${r.provider}:${r.model}:${r.config_label ?? ""}`} className="border-b border-border/60 last:border-0">
+                    <td className="px-3 py-2.5 align-top font-mono text-faint">{rank ?? "—"}</td>
+                    <th scope="row" className="px-3 py-2.5 text-left align-top font-normal">
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <ModelName provider={r.provider} model={r.model} config={r.config_label} />
+                        {r.family || r.judge ? (
+                          <span className="flex flex-wrap gap-1">
+                            {r.family ? (
+                              <Pill title="Familia del modelo según el export">familia {r.family}</Pill>
+                            ) : null}
+                            {r.judge ? (
+                              <Pill title={`Juez: ${r.judge.provider}/${r.judge.model}`}>
+                                juez {r.judge.model}
+                                {r.judge_family ? ` (${r.judge_family})` : ""}
+                              </Pill>
+                            ) : null}
+                          </span>
+                        ) : null}
+                        <SourceText source={r.source} />
+                      </div>
                     </th>
                     {pending ? (
-                      <td colSpan={COLS.length - 1} className="px-3 py-2.5">
+                      <td colSpan={COLS.length - 1} className="px-3 py-2.5 align-top">
                         <div className="flex flex-wrap items-center gap-2">
                           <PendingRealRun />
                           <span className="text-xs text-faint">sin números hasta tener trazas live:{r.provider}:*</span>
                         </div>
+                        {r.note ? <p className="mt-1 text-xs text-faint">{r.note}</p> : null}
                       </td>
                     ) : (
                       <>
@@ -162,9 +194,19 @@ export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeA
                             <span className="font-mono tabular-nums">{fmtPct(r.pass_rate)}</span>
                           </div>
                         </td>
-                        <td className="px-3 py-2.5 text-right font-mono tabular-nums">{r.score == null ? "—" : fmtNum(r.score, 2)}</td>
+                        <td className="px-3 py-2.5 text-right font-mono tabular-nums">
+                          {r.score == null ? "—" : f3(r.score)}
+                          {r.score_ci ? (
+                            <span className="block text-[10px] text-faint">IC95 {fmtInterval(r.score_ci, f3)}</span>
+                          ) : null}
+                        </td>
                         <td className="px-3 py-2.5 text-right font-mono tabular-nums">
                           {formatUsd(r.cost_usd_equivalent_haiku)}
+                          {r.cost_usd_equivalent_total != null ? (
+                            <span className="block text-[10px] text-faint">
+                              total {r.n ?? "?"} tareas: {formatUsd(r.cost_usd_equivalent_total)}
+                            </span>
+                          ) : null}
                           {r.cost_usd === 0 ? <span className="block text-[10px] text-faint">real: $0 (local)</span> : null}
                         </td>
                         <td className="px-3 py-2.5 text-right font-mono tabular-nums">{formatMs(r.latency_p50_ms)}</td>
@@ -188,6 +230,7 @@ export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeA
                 <code className="font-mono text-xs">{j.model}</code>
                 {j.status === "usado" ? <Pill tone="ok">usado</Pill> : <PendingRealRun />}
                 <span className="w-full text-xs text-faint">{j.role}</span>
+                <SourceText source={j.source} />
               </li>
             ))}
           </ul>
@@ -199,7 +242,19 @@ export function LeaderboardTable({ lb, judge }: { lb: Leaderboard; judge: JudgeA
             {lb.scoring.note}
           </p>
           <p>Dataset: {lb.dataset_version}.</p>
-          <p className="break-words">Precio de referencia: {lb.price_source}.</p>
+          <p className="break-words">Precio de referencia (costo equivalente estimado): {lb.price_source}.</p>
+          <p className="break-words">
+            <SourceText source={lb.source} />
+          </p>
+          {lb.notes?.length ? (
+            <ul className="mt-1 flex list-disc flex-col gap-1 pl-4">
+              {lb.notes.map((n) => (
+                <li key={n} className="break-words">
+                  {n}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </div>
     </section>
