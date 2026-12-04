@@ -1,0 +1,16 @@
+{
+  "project": "agent-forge",
+  "version": "0.1.0",
+  "generated_at": "2026-12-03T00:00:00Z",
+  "repo_url": "https://github.com/danielyatacoblas/agent-forge",
+  "items": [
+    { "id": "soporte-ollama-mcp", "title": "Soporte en español con tool MCP (Ollama)", "kind": "trace", "path": "traces/soporte-ollama-mcp.json", "source": "synthetic" },
+    { "id": "guardrail-max-steps", "title": "Guardrail: corte por max_steps", "kind": "trace", "path": "traces/guardrail-max-steps.json", "source": "synthetic" },
+    { "id": "ferreteria-haiku-run", "title": "Mismo agente con Claude Haiku 5.5", "kind": "trace", "path": "traces/ferreteria-haiku-run.json", "source": "synthetic" },
+    { "id": "soporte-es", "title": "Soporte en español · Ollama deepseek-r1:8b", "kind": "agent_yaml", "path": "agents/soporte-es.yaml", "source": "synthetic" },
+    { "id": "asistente-rag", "title": "Asistente RAG con tool MCP · Gemini Vertex", "kind": "agent_yaml", "path": "agents/asistente-rag.yaml", "source": "synthetic" },
+    { "id": "ferreteria-haiku", "title": "Ferretería · Claude Haiku 5.5 con caché", "kind": "agent_yaml", "path": "agents/ferreteria-haiku.yaml", "source": "synthetic" },
+    { "id": "invalido", "title": "Inválido a propósito", "kind": "agent_yaml", "path": "agents/invalido.yaml", "source": "synthetic" },
+    { "id": "agent-schema", "title": "JSON Schema de agent.yaml (draft 2020-12)", "kind": "schema", "path": "schema.json", "source": "synthetic" }
+  ]
+}
