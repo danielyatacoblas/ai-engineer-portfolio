@@ -1,0 +1,11 @@
+# Corre la plataforma en local con Docker: http://localhost:3000
+#   docker compose -f infra/docker-compose.yml up --build
+# No hace falta Ollama ni claves: las demos leen datos exportados en public/demos/.
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
