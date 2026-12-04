@@ -1,3 +1,5 @@
+import { PendingRealRun } from "@/components/SourceBadge";
+import { exampleSource, isAgentYamlItem, normalizeTrace, pendingLiveRuns } from "@/lib/agent-forge/adapt";
 import { validateAgentYaml, type ValidationResult } from "@/lib/agent-forge/validate";
 import { readDemoJson, readDemoText, readManifest, readTraces } from "@/lib/demo-data";
 import { AgentEditor, type AgentExample } from "./AgentEditor";
@@ -10,15 +12,16 @@ export default async function AgentForgeDemo() {
   const items = manifest?.items ?? [];
   const schemaItem = items.find((i) => i.kind === "schema");
 
+  const pending = pendingLiveRuns(manifest);
   const [schema, traces, examples] = await Promise.all([
     schemaItem ? readDemoJson<object>("agent-forge", schemaItem.path) : Promise.resolve(null),
-    readTraces("agent-forge"),
+    readTraces("agent-forge").then((list) => list.map(normalizeTrace)),
     Promise.all(
       items
-        .filter((i) => i.kind === "agent_yaml")
+        .filter(isAgentYamlItem)
         .map(async (i): Promise<AgentExample | null> => {
           const text = await readDemoText("agent-forge", i.path);
-          return text == null ? null : { id: i.id, title: i.title, source: i.source, path: i.path, text };
+          return text == null ? null : { id: i.id, title: i.title, source: exampleSource(i), path: i.path, text };
         }),
     ).then((list) => list.filter((x): x is AgentExample => x != null)),
   ]);
@@ -56,6 +59,22 @@ export default async function AgentForgeDemo() {
           que costaría con Claude Haiku 5.5, como estimación.
         </p>
         <TraceExplorer traces={traces} />
+        {pending.length > 0 ? (
+          <div className="mt-6 card p-4">
+            <p className="eyebrow">Proveedores sin corrida real</p>
+            <p className="mt-1 text-sm text-muted">
+              Adaptadores implementados y probados con mocks. No se muestran salidas suyas hasta tener una corrida pagada
+              aprobada.
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {pending.map((r) => (
+                <li key={`${r.provider}:${r.model}`}>
+                  <PendingRealRun provider={`${r.provider} · ${r.model}`} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </section>
     </div>
   );

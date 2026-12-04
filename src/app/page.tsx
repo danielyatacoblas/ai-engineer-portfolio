@@ -15,7 +15,7 @@ export default async function Home() {
   const status = await Promise.all(
     SLUGS.map(async (s) => {
       const [m, o] = await Promise.all([readManifest(s), readOrigin(s)]);
-      const sources = [...new Set(m?.items.map((i) => i.source) ?? [])];
+      const sources = [...new Set(m?.items.flatMap((i) => (i.source ? [i.source] : [])) ?? [])];
       return { slug: s, origin: o.origin, sources };
     }),
   );
