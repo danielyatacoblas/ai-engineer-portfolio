@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
   if (!p) notFound();
   const s = slug as Slug;
   const [manifest, origin, video] = await Promise.all([readManifest(s), readOrigin(s), hasDemoVideo(s)]);
-  const sources = manifest?.items.map((i) => i.source) ?? [];
+  const sources = manifest?.items.flatMap((i) => (i.source ? [i.source] : [])) ?? [];
   const Demo = DEMOS[s];
   const next = PROJECTS.find((x) => x.order === p.order + 1);
   const prev = PROJECTS.find((x) => x.order === p.order - 1);
