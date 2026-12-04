@@ -1,0 +1,78 @@
+{
+  "project": "bot-gateway",
+  "version": "0.1.0",
+  "generated_at": "2026-12-03T00:00:00Z",
+  "repo_url": "https://github.com/danielyatacoblas/bot-gateway",
+  "items": [
+    {
+      "id": "whatsapp-soporte-tienda",
+      "title": "WhatsApp · Soporte de una tienda de café (ficticia)",
+      "kind": "conversation",
+      "path": "conversations/whatsapp-soporte-tienda.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "telegram-soporte-tienda",
+      "title": "Telegram · Soporte de una tienda de café (ficticia)",
+      "kind": "conversation",
+      "path": "conversations/telegram-soporte-tienda.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "slack-soporte-tienda",
+      "title": "Slack · Soporte de una tienda de café (ficticia)",
+      "kind": "conversation",
+      "path": "conversations/slack-soporte-tienda.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "discord-soporte-tienda",
+      "title": "Discord · Soporte de una tienda de café (ficticia)",
+      "kind": "conversation",
+      "path": "conversations/discord-soporte-tienda.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "web-soporte-tienda",
+      "title": "Widget web · Soporte de una tienda de café (ficticia)",
+      "kind": "conversation",
+      "path": "conversations/web-soporte-tienda.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "turno-consulta",
+      "title": "Turno 1 · consulta inicial y menú",
+      "kind": "trace",
+      "path": "traces/turno-consulta.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "turno-catalogo",
+      "title": "Turno 2 · catálogo con herramienta",
+      "kind": "trace",
+      "path": "traces/turno-catalogo.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "turno-ubicacion",
+      "title": "Turno 3 · ubicación y horario",
+      "kind": "trace",
+      "path": "traces/turno-ubicacion.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "turno-envios",
+      "title": "Turno 4 · envíos",
+      "kind": "trace",
+      "path": "traces/turno-envios.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "widget",
+      "title": "Web component <bot-gateway-chat> con respuestas grabadas",
+      "kind": "widget",
+      "path": "widget/widget.js",
+      "source": "synthetic"
+    }
+  ]
+}

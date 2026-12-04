@@ -1,0 +1,136 @@
+{
+  "id": "turno-catalogo",
+  "title": "Turno 2 · catálogo con herramienta",
+  "source": "synthetic",
+  "provider": "ollama",
+  "model": "llama3.1:8b",
+  "input": "Ver cafés",
+  "steps": [
+    {
+      "type": "message",
+      "provider": null,
+      "model": null,
+      "started_ms": 0,
+      "duration_ms": 4,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Worker toma s-demo-7f3a:m2 de la cola inbox",
+      "data": {
+        "queue": "inbox",
+        "idempotency_key": "web:s-demo-7f3a:m2",
+        "text": "Ver cafés"
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": null,
+      "model": null,
+      "started_ms": 4,
+      "duration_ms": 7,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Sesión y memoria del contacto (2 mensajes previos)",
+      "data": {
+        "contact_id": "web:s-demo-7f3a",
+        "mode": "bot",
+        "messages": 2
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "llama3.1:8b",
+      "started_ms": 11,
+      "duration_ms": 690,
+      "tokens_in": 688,
+      "tokens_out": 22,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Decide llamar a catalogo_semana",
+      "data": {
+        "finish_reason": "tool_use"
+      }
+    },
+    {
+      "type": "tool_call",
+      "provider": null,
+      "model": null,
+      "started_ms": 701,
+      "duration_ms": 2,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "catalogo_semana",
+      "data": {
+        "args": {
+          "categoria": "cafe_en_grano"
+        }
+      }
+    },
+    {
+      "type": "tool_result",
+      "provider": null,
+      "model": null,
+      "started_ms": 703,
+      "duration_ms": 35,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "catalogo_semana → ok",
+      "data": {
+        "items": 3,
+        "moneda": "PEN"
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "llama3.1:8b",
+      "started_ms": 738,
+      "duration_ms": 2410,
+      "tokens_in": 871,
+      "tokens_out": 118,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "[imagen] Cafés de la semana\nEsta semana tenemos:\n• Villa Rica (Pasco): cacao y frutos rojos, 250 g a S/ 38\n• Chanchamayo (Junín): panela y nuez, 250 g a S/ 34\n• Cajamarca: cítrico y floral, 250 g a S/ 42\nTodos se pueden moler grueso para prensa francesa.",
+      "data": {
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "type": "message",
+      "provider": null,
+      "model": null,
+      "started_ms": 3148,
+      "duration_ms": 3,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Respuesta a la cola outbox (el adaptador degrada por canal)",
+      "data": {
+        "queue": "outbox",
+        "idempotency_key": "reply:web:s-demo-7f3a:m2",
+        "parts": [
+          "image",
+          "text"
+        ]
+      }
+    }
+  ],
+  "output": "[imagen] Cafés de la semana\nEsta semana tenemos:\n• Villa Rica (Pasco): cacao y frutos rojos, 250 g a S/ 38\n• Chanchamayo (Junín): panela y nuez, 250 g a S/ 34\n• Cajamarca: cítrico y floral, 250 g a S/ 42\nTodos se pueden moler grueso para prensa francesa.",
+  "metrics": {
+    "latency_ms": 3151,
+    "ttft_ms": 252,
+    "tokens_total": 1699,
+    "cost_usd_estimated": 0,
+    "cost_usd_equivalent_haiku": 0.0002259,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (tabla consultada 2026-11-03)"
+  }
+}
