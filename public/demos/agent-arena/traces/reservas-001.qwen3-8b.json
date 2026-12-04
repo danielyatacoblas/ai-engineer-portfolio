@@ -1,0 +1,156 @@
+{
+  "id": "reservas-001.qwen3-8b",
+  "title": "Reserva con fallo temporal · qwen3:8b",
+  "source": "synthetic",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "input": "Reserva una mesa para 4 personas a nombre de Ana Torres el 2026-12-12 a las 20:00. Si no hay a esa hora, usa el horario libre más cercano después. Confirma con el id.",
+  "steps": [
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 0,
+      "duration_ms": 1500,
+      "tokens_in": 598,
+      "tokens_out": 74,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Llama a crear_reserva directo, sin consultar disponibilidad.",
+      "data": {
+        "ttft_ms": 420,
+        "finish_reason": "tool_use"
+      }
+    },
+    {
+      "type": "tool_call",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 1500,
+      "duration_ms": 2,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "crear_reserva({\"nombre\":\"Ana Torres\",\"fecha\":\"2026-12-12\",\"hora\":\"20:00\",\"personas\":4})",
+      "data": {
+        "call_id": "c1",
+        "tool_name": "crear_reserva",
+        "tool_args": {
+          "nombre": "Ana Torres",
+          "fecha": "2026-12-12",
+          "hora": "20:00",
+          "personas": 4
+        }
+      }
+    },
+    {
+      "type": "tool_result",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 1502,
+      "duration_ms": 24,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "ToolExecutionError: error temporal (fallo inyectado en la llamada 1). Reintenta.",
+      "data": {
+        "call_id": "c1",
+        "is_error": true
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 1530,
+      "duration_ms": 1300,
+      "tokens_in": 702,
+      "tokens_out": 61,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Error temporal: reintenta crear_reserva.",
+      "data": {
+        "ttft_ms": 380,
+        "finish_reason": "tool_use"
+      }
+    },
+    {
+      "type": "tool_call",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 2830,
+      "duration_ms": 2,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "crear_reserva({\"nombre\":\"Ana Torres\",\"fecha\":\"2026-12-12\",\"hora\":\"20:00\",\"personas\":4})",
+      "data": {
+        "call_id": "c2",
+        "tool_name": "crear_reserva",
+        "tool_args": {
+          "nombre": "Ana Torres",
+          "fecha": "2026-12-12",
+          "hora": "20:00",
+          "personas": 4
+        }
+      }
+    },
+    {
+      "type": "tool_result",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 2832,
+      "duration_ms": 40,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "{\"id\":\"R-0001\",\"nombre\":\"Ana Torres\",\"fecha\":\"2026-12-12\",\"hora\":\"20:00\",\"personas\":4,\"mesas\":1,\"estado\":\"confirmada\"}",
+      "data": {
+        "call_id": "c2",
+        "is_error": false
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 2876,
+      "duration_ms": 1700,
+      "tokens_in": 810,
+      "tokens_out": 58,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Confirma con el id devuelto por la tool.",
+      "data": {
+        "ttft_ms": 410,
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "type": "message",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 4576,
+      "duration_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Reserva confirmada para Ana Torres: 4 personas, 12/12/2026 a las 20:00. ID: R-0001.",
+      "data": {}
+    }
+  ],
+  "output": "Reserva confirmada para Ana Torres: 4 personas, 12/12/2026 a las 20:00. ID: R-0001.",
+  "metrics": {
+    "latency_ms": 4576,
+    "ttft_ms": 420,
+    "tokens_total": 2303,
+    "cost_usd_estimated": 0,
+    "cost_usd_equivalent_haiku": 0.0003075,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-03)"
+  }
+}

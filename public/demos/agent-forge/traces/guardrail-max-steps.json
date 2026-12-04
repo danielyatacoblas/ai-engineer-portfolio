@@ -1,0 +1,126 @@
+{
+  "id": "guardrail-max-steps",
+  "title": "Guardrail: la corrida se corta en max_steps = 3",
+  "source": "synthetic",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "input": "¿Cuál es la política de devoluciones para herramientas eléctricas?",
+  "steps": [
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 0,
+      "duration_ms": 1210,
+      "tokens_in": 540,
+      "tokens_out": 62,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Busco la política de devoluciones en la documentación.",
+      "data": { "stop_reason": "tool_use", "tool_calls": ["buscar_docs"], "model_calls": 1 }
+    },
+    {
+      "type": "tool_call",
+      "provider": "mcp",
+      "model": null,
+      "started_ms": 1210,
+      "duration_ms": 3,
+      "content": "buscar_docs({\"q\": \"política de devoluciones herramientas eléctricas\"})",
+      "data": { "id": "call_1", "server": "http://localhost:8808/mcp", "approved": true }
+    },
+    {
+      "type": "tool_result",
+      "provider": "mcp",
+      "model": null,
+      "started_ms": 1213,
+      "duration_ms": 120,
+      "content": "[]",
+      "data": { "id": "call_1", "is_error": false, "results": 0 }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 1333,
+      "duration_ms": 1180,
+      "tokens_in": 640,
+      "tokens_out": 58,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Sin resultados. Pruebo una búsqueda más corta.",
+      "data": { "stop_reason": "tool_use", "tool_calls": ["buscar_docs"], "model_calls": 2 }
+    },
+    {
+      "type": "tool_call",
+      "provider": "mcp",
+      "model": null,
+      "started_ms": 2513,
+      "duration_ms": 3,
+      "content": "buscar_docs({\"q\": \"devoluciones\"})",
+      "data": { "id": "call_2", "server": "http://localhost:8808/mcp", "approved": true }
+    },
+    {
+      "type": "tool_result",
+      "provider": "mcp",
+      "model": null,
+      "started_ms": 2516,
+      "duration_ms": 110,
+      "content": "[]",
+      "data": { "id": "call_2", "is_error": false, "results": 0 }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "started_ms": 2626,
+      "duration_ms": 1240,
+      "tokens_in": 735,
+      "tokens_out": 61,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Sigo sin resultados. Intento con \"garantía\".",
+      "data": { "stop_reason": "tool_use", "tool_calls": ["buscar_docs"], "model_calls": 3 }
+    },
+    {
+      "type": "tool_call",
+      "provider": "mcp",
+      "model": null,
+      "started_ms": 3866,
+      "duration_ms": 3,
+      "content": "buscar_docs({\"q\": \"garantía\"})",
+      "data": { "id": "call_3", "server": "http://localhost:8808/mcp", "approved": true }
+    },
+    {
+      "type": "tool_result",
+      "provider": "mcp",
+      "model": null,
+      "started_ms": 3869,
+      "duration_ms": 105,
+      "content": "[]",
+      "data": { "id": "call_3", "is_error": false, "results": 0 }
+    },
+    {
+      "type": "message",
+      "provider": null,
+      "model": null,
+      "started_ms": 3974,
+      "duration_ms": 0,
+      "content": "Guardrail max_steps: 3 de 3 llamadas al modelo usadas. La corrida se detiene sin respuesta final, antes de una cuarta llamada.",
+      "data": {
+        "guardrail": "max_steps",
+        "limit": 3,
+        "model_calls": 3,
+        "error": "stopped after max_steps=3 without a final answer"
+      }
+    }
+  ],
+  "output": "",
+  "metrics": {
+    "latency_ms": 3974,
+    "ttft_ms": 350,
+    "tokens_total": 2096,
+    "cost_usd_estimated": 0,
+    "cost_usd_equivalent_haiku": 0.000282,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-03)"
+  }
+}

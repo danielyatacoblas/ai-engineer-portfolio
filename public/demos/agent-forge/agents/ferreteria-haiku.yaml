@@ -1,0 +1,24 @@
+# Mismo bot de soporte, ahora con Claude Haiku 5.5 y prompt caching de 1 hora.
+# Tope de gasto por corrida y aprobación humana antes de enviar correos.
+version: 1
+name: ferreteria-haiku
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 1024
+  cache: { system: 1h }
+prompt:
+  system: ./prompts/soporte.md
+tools:
+  - mcp: { command: "uvx", args: ["mcp-server-sqlite", "--db", "./data/tienda.db"] }
+  - mcp: { url: "http://localhost:8808/mcp" }
+memory: { type: window, max_turns: 10 }
+guardrails:
+  max_steps: 8
+  max_usd_per_run: 0.05
+  allow_hosts: [api.anthropic.com, localhost]
+  require_approval: [enviar_correo]
+evals:
+  cases: ./evals/soporte.yaml
+  judge: { provider: anthropic, id: claude-sonnet-5-5 }
+  gate: { pass_rate: 0.9, max_usd: 1.00 }

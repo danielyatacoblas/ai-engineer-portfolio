@@ -1,0 +1,113 @@
+{
+  "project": "agent-arena",
+  "version": "0.1.0",
+  "generated_at": "2026-12-03T12:00:00Z",
+  "repo_url": "https://github.com/danielyatacoblas/agent-arena",
+  "items": [
+    {
+      "id": "reservas-001.deepseek-r1-8b",
+      "title": "Reserva con fallo temporal · deepseek-r1:8b",
+      "kind": "trace",
+      "path": "traces/reservas-001.deepseek-r1-8b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "reservas-001.qwen3-8b",
+      "title": "Reserva con fallo temporal · qwen3:8b",
+      "kind": "trace",
+      "path": "traces/reservas-001.qwen3-8b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "reservas-001.llama3-2-3b",
+      "title": "Reserva con fallo temporal · llama3.2:3b",
+      "kind": "trace",
+      "path": "traces/reservas-001.llama3-2-3b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "extraccion-007.deepseek-r1-8b",
+      "title": "Extracción JSON de factura · deepseek-r1:8b",
+      "kind": "trace",
+      "path": "traces/extraccion-007.deepseek-r1-8b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "extraccion-007.qwen3-8b",
+      "title": "Extracción JSON de factura · qwen3:8b",
+      "kind": "trace",
+      "path": "traces/extraccion-007.qwen3-8b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "extraccion-007.llama3-2-3b",
+      "title": "Extracción JSON de factura · llama3.2:3b",
+      "kind": "trace",
+      "path": "traces/extraccion-007.llama3-2-3b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "instrucciones-012.deepseek-r1-8b",
+      "title": "Aviso con restricciones · deepseek-r1:8b",
+      "kind": "trace",
+      "path": "traces/instrucciones-012.deepseek-r1-8b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "instrucciones-012.qwen3-8b",
+      "title": "Aviso con restricciones · qwen3:8b",
+      "kind": "trace",
+      "path": "traces/instrucciones-012.qwen3-8b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "instrucciones-012.llama3-2-3b",
+      "title": "Aviso con restricciones · llama3.2:3b",
+      "kind": "trace",
+      "path": "traces/instrucciones-012.llama3-2-3b.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "reservas-001",
+      "title": "Reserva con fallo temporal de tool",
+      "kind": "run",
+      "path": "runs/reservas-001.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "extraccion-007",
+      "title": "Extracción JSON de una factura",
+      "kind": "run",
+      "path": "runs/extraccion-007.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "instrucciones-012",
+      "title": "Aviso con restricciones de formato",
+      "kind": "run",
+      "path": "runs/instrucciones-012.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "leaderboard",
+      "title": "Leaderboard por modelo y suite",
+      "kind": "leaderboard",
+      "path": "leaderboard.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "ace",
+      "title": "Playbook ACE y antes/después",
+      "kind": "ace",
+      "path": "ace.json",
+      "source": "synthetic"
+    },
+    {
+      "id": "judge_agreement",
+      "title": "Acuerdo juez vs humano",
+      "kind": "judge_agreement",
+      "path": "judge_agreement.json",
+      "source": "synthetic"
+    }
+  ]
+}
