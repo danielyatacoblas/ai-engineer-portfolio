@@ -54,8 +54,13 @@ describe("contractErrors", () => {
 });
 
 describe("repos publicados", () => {
-  it("cada repo de un proyecto se llama como su slug (check-repos depende de eso)", async () => {
-    const { PROJECTS } = await import("./projects");
-    for (const p of PROJECTS) expect(p.repo).toBe(p.slug);
+  it("cada proyecto tiene su entrada en src/data/repos.ts y, sin publicar, no enlaza", async () => {
+    const { PROJECTS, publishedRepoUrl } = await import("./projects");
+    const { REPOS } = await import("../data/repos");
+    for (const p of PROJECTS) {
+      const r = REPOS[p.slug];
+      expect(r.name).toBe(p.repo);
+      expect(publishedRepoUrl(p)).toBe(r.published ? `https://github.com/danielyatacoblas/${r.name}` : null);
+    }
   });
 });
