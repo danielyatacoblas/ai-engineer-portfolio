@@ -1,0 +1,88 @@
+{
+  "id": "turno-consulta",
+  "title": "Turno 1 · consulta inicial y menú",
+  "source": "synthetic",
+  "provider": "ollama",
+  "model": "llama3.1:8b",
+  "input": "Hola, ¿tienen café para prensa francesa?",
+  "steps": [
+    {
+      "type": "message",
+      "provider": null,
+      "model": null,
+      "started_ms": 0,
+      "duration_ms": 4,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Worker toma s-demo-7f3a:m1 de la cola inbox",
+      "data": {
+        "queue": "inbox",
+        "idempotency_key": "web:s-demo-7f3a:m1",
+        "text": "Hola, ¿tienen café para prensa francesa?"
+      }
+    },
+    {
+      "type": "retrieval",
+      "provider": null,
+      "model": null,
+      "started_ms": 4,
+      "duration_ms": 7,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Sesión y memoria del contacto (0 mensajes previos)",
+      "data": {
+        "contact_id": "web:s-demo-7f3a",
+        "mode": "bot",
+        "messages": 0
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "llama3.1:8b",
+      "started_ms": 11,
+      "duration_ms": 1840,
+      "tokens_in": 612,
+      "tokens_out": 74,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "¡Hola! Sí. Para prensa francesa te recomendamos molienda gruesa; la hacemos al momento y sin costo.\n¿Qué quieres hacer?\n- Ver cafés\n- Ubicación y horario\n- Envíos\n- Hablar con una persona",
+      "data": {
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "type": "message",
+      "provider": null,
+      "model": null,
+      "started_ms": 1851,
+      "duration_ms": 3,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Respuesta a la cola outbox (el adaptador degrada por canal)",
+      "data": {
+        "queue": "outbox",
+        "idempotency_key": "reply:web:s-demo-7f3a:m1",
+        "parts": [
+          "text",
+          "buttons"
+        ]
+      }
+    }
+  ],
+  "output": "¡Hola! Sí. Para prensa francesa te recomendamos molienda gruesa; la hacemos al momento y sin costo.\n¿Qué quieres hacer?\n- Ver cafés\n- Ubicación y horario\n- Envíos\n- Hablar con una persona",
+  "metrics": {
+    "latency_ms": 1854,
+    "ttft_ms": 655,
+    "tokens_total": 686,
+    "cost_usd_estimated": 0,
+    "cost_usd_equivalent_haiku": 0.0000982,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (tabla consultada 2026-11-03)"
+  }
+}

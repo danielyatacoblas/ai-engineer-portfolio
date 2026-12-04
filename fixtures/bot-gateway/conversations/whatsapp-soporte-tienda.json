@@ -1,0 +1,428 @@
+{
+  "id": "soporte-tienda",
+  "scenario": "soporte-tienda",
+  "channel": "whatsapp",
+  "channel_label": "WhatsApp",
+  "title": "Soporte de una tienda de café (ficticia)",
+  "source": "synthetic",
+  "business": "Tostaduría Altura",
+  "agent_name": "Asistente de Altura",
+  "capabilities": {
+    "maxButtons": 3,
+    "image": true,
+    "audio": true,
+    "location": true,
+    "maxTextLength": 4096
+  },
+  "turns": [
+    {
+      "index": 0,
+      "trigger_option": null,
+      "inbound": {
+        "id": "wamid.demo-001",
+        "channel": "whatsapp",
+        "contactId": "whatsapp:51900000001",
+        "conversationId": "whatsapp:51900000001",
+        "receivedAt": "2026-12-03T15:00:00.000Z",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Hola, ¿tienen café para prensa francesa?"
+          }
+        ],
+        "raw": {
+          "resumen": "messages[].type = text",
+          "nota": "payload original omitido en el fixture"
+        }
+      },
+      "outbound": {
+        "channel": "whatsapp",
+        "conversationId": "whatsapp:51900000001",
+        "replyTo": "wamid.demo-001",
+        "parts": [
+          {
+            "type": "text",
+            "text": "¡Hola! Sí. Para prensa francesa te recomendamos molienda gruesa; la hacemos al momento y sin costo."
+          },
+          {
+            "type": "buttons",
+            "text": "¿Qué quieres hacer?",
+            "options": [
+              {
+                "id": "ver-cafes",
+                "label": "Ver cafés"
+              },
+              {
+                "id": "tienda",
+                "label": "Ubicación y horario"
+              },
+              {
+                "id": "envios",
+                "label": "Envíos"
+              },
+              {
+                "id": "persona",
+                "label": "Hablar con una persona"
+              }
+            ]
+          }
+        ],
+        "idempotencyKey": "reply:whatsapp:wamid.demo-001"
+      },
+      "degraded_parts": [
+        {
+          "type": "text",
+          "text": "¡Hola! Sí. Para prensa francesa te recomendamos molienda gruesa; la hacemos al momento y sin costo."
+        },
+        {
+          "type": "text",
+          "text": "¿Qué quieres hacer?\n1. Ver cafés\n2. Ubicación y horario\n3. Envíos\n4. Hablar con una persona"
+        }
+      ],
+      "payloads": [
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "¡Hola! Sí. Para prensa francesa te recomendamos molienda gruesa; la hacemos al momento y sin costo."
+            }
+          }
+        },
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "¿Qué quieres hacer?\n1. Ver cafés\n2. Ubicación y horario\n3. Envíos\n4. Hablar con una persona"
+            }
+          }
+        }
+      ],
+      "author": "agent",
+      "handoff": false,
+      "trace_id": "turno-consulta"
+    },
+    {
+      "index": 1,
+      "trigger_option": "ver-cafes",
+      "inbound": {
+        "id": "wamid.demo-002",
+        "channel": "whatsapp",
+        "contactId": "whatsapp:51900000001",
+        "conversationId": "whatsapp:51900000001",
+        "receivedAt": "2026-12-03T15:00:38.000Z",
+        "parts": [
+          {
+            "type": "text",
+            "text": "1"
+          }
+        ],
+        "raw": {
+          "resumen": "messages[].type = text",
+          "nota": "payload original omitido en el fixture"
+        }
+      },
+      "outbound": {
+        "channel": "whatsapp",
+        "conversationId": "whatsapp:51900000001",
+        "replyTo": "wamid.demo-002",
+        "parts": [
+          {
+            "type": "image",
+            "url": "https://tienda-altura.example/media/cafes-semana.jpg",
+            "mime": "image/jpeg",
+            "caption": "Cafés de la semana"
+          },
+          {
+            "type": "text",
+            "text": "Esta semana tenemos:\n• Villa Rica (Pasco): cacao y frutos rojos, 250 g a S/ 38\n• Chanchamayo (Junín): panela y nuez, 250 g a S/ 34\n• Cajamarca: cítrico y floral, 250 g a S/ 42\nTodos se pueden moler grueso para prensa francesa."
+          }
+        ],
+        "idempotencyKey": "reply:whatsapp:wamid.demo-002"
+      },
+      "degraded_parts": [
+        {
+          "type": "image",
+          "url": "https://tienda-altura.example/media/cafes-semana.jpg",
+          "mime": "image/jpeg",
+          "caption": "Cafés de la semana"
+        },
+        {
+          "type": "text",
+          "text": "Esta semana tenemos:\n• Villa Rica (Pasco): cacao y frutos rojos, 250 g a S/ 38\n• Chanchamayo (Junín): panela y nuez, 250 g a S/ 34\n• Cajamarca: cítrico y floral, 250 g a S/ 42\nTodos se pueden moler grueso para prensa francesa."
+        }
+      ],
+      "payloads": [
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "image",
+            "image": {
+              "link": "https://tienda-altura.example/media/cafes-semana.jpg",
+              "caption": "Cafés de la semana"
+            }
+          }
+        },
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "Esta semana tenemos:\n• Villa Rica (Pasco): cacao y frutos rojos, 250 g a S/ 38\n• Chanchamayo (Junín): panela y nuez, 250 g a S/ 34\n• Cajamarca: cítrico y floral, 250 g a S/ 42\nTodos se pueden moler grueso para prensa francesa."
+            }
+          }
+        }
+      ],
+      "author": "agent",
+      "handoff": false,
+      "trace_id": "turno-catalogo",
+      "note": "Con 4 opciones y máximo 3 botones, el menú llegó como lista numerada: el usuario responde escribiendo el número."
+    },
+    {
+      "index": 2,
+      "trigger_option": "tienda",
+      "inbound": {
+        "id": "wamid.demo-003",
+        "channel": "whatsapp",
+        "contactId": "whatsapp:51900000001",
+        "conversationId": "whatsapp:51900000001",
+        "receivedAt": "2026-12-03T15:01:35.000Z",
+        "parts": [
+          {
+            "type": "text",
+            "text": "2"
+          }
+        ],
+        "raw": {
+          "resumen": "messages[].type = text",
+          "nota": "payload original omitido en el fixture"
+        }
+      },
+      "outbound": {
+        "channel": "whatsapp",
+        "conversationId": "whatsapp:51900000001",
+        "replyTo": "wamid.demo-003",
+        "parts": [
+          {
+            "type": "location",
+            "lat": -12.1211,
+            "lng": -77.0297,
+            "label": "Tostaduría Altura · Calle Ficticia 123, Lima"
+          },
+          {
+            "type": "text",
+            "text": "Abrimos de lunes a sábado de 8:00 a 20:00 y los domingos de 9:00 a 14:00."
+          }
+        ],
+        "idempotencyKey": "reply:whatsapp:wamid.demo-003"
+      },
+      "degraded_parts": [
+        {
+          "type": "location",
+          "lat": -12.1211,
+          "lng": -77.0297,
+          "label": "Tostaduría Altura · Calle Ficticia 123, Lima"
+        },
+        {
+          "type": "text",
+          "text": "Abrimos de lunes a sábado de 8:00 a 20:00 y los domingos de 9:00 a 14:00."
+        }
+      ],
+      "payloads": [
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "location",
+            "location": {
+              "latitude": -12.1211,
+              "longitude": -77.0297,
+              "name": "Tostaduría Altura · Calle Ficticia 123, Lima"
+            }
+          }
+        },
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "Abrimos de lunes a sábado de 8:00 a 20:00 y los domingos de 9:00 a 14:00."
+            }
+          }
+        }
+      ],
+      "author": "agent",
+      "handoff": false,
+      "trace_id": "turno-ubicacion"
+    },
+    {
+      "index": 3,
+      "trigger_option": "envios",
+      "inbound": {
+        "id": "wamid.demo-004",
+        "channel": "whatsapp",
+        "contactId": "whatsapp:51900000001",
+        "conversationId": "whatsapp:51900000001",
+        "receivedAt": "2026-12-03T15:02:30.000Z",
+        "parts": [
+          {
+            "type": "text",
+            "text": "3"
+          }
+        ],
+        "raw": {
+          "resumen": "messages[].type = text",
+          "nota": "payload original omitido en el fixture"
+        }
+      },
+      "outbound": {
+        "channel": "whatsapp",
+        "conversationId": "whatsapp:51900000001",
+        "replyTo": "wamid.demo-004",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Enviamos en Lima en 24 h (S/ 10, gratis desde S/ 120) y a provincias en 48 a 72 h por courier. Si quieres hacer un pedido grande o con factura, te paso con el equipo."
+          }
+        ],
+        "idempotencyKey": "reply:whatsapp:wamid.demo-004"
+      },
+      "degraded_parts": [
+        {
+          "type": "text",
+          "text": "Enviamos en Lima en 24 h (S/ 10, gratis desde S/ 120) y a provincias en 48 a 72 h por courier. Si quieres hacer un pedido grande o con factura, te paso con el equipo."
+        }
+      ],
+      "payloads": [
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "Enviamos en Lima en 24 h (S/ 10, gratis desde S/ 120) y a provincias en 48 a 72 h por courier. Si quieres hacer un pedido grande o con factura, te paso con el equipo."
+            }
+          }
+        }
+      ],
+      "author": "agent",
+      "handoff": false,
+      "trace_id": "turno-envios"
+    },
+    {
+      "index": 4,
+      "trigger_option": "persona",
+      "inbound": {
+        "id": "wamid.demo-005",
+        "channel": "whatsapp",
+        "contactId": "whatsapp:51900000001",
+        "conversationId": "whatsapp:51900000001",
+        "receivedAt": "2026-12-03T15:03:30.000Z",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Quiero hablar con una persona, es un pedido de 5 kg para mi oficina"
+          }
+        ],
+        "raw": {
+          "resumen": "messages[].type = text",
+          "nota": "payload original omitido en el fixture"
+        }
+      },
+      "outbound": {
+        "channel": "whatsapp",
+        "conversationId": "whatsapp:51900000001",
+        "replyTo": "wamid.demo-005",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Te paso con una persona del equipo. Te responderá por este mismo chat."
+          }
+        ],
+        "idempotencyKey": "reply:whatsapp:wamid.demo-005"
+      },
+      "degraded_parts": [
+        {
+          "type": "text",
+          "text": "Te paso con una persona del equipo. Te responderá por este mismo chat."
+        }
+      ],
+      "payloads": [
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "Te paso con una persona del equipo. Te responderá por este mismo chat."
+            }
+          }
+        }
+      ],
+      "author": "system",
+      "handoff": true,
+      "trace_id": null,
+      "note": "Regla de handoff antes del LLM: no hay llamada al modelo ni costo. La conversación pasa a modo humano. El usuario escribe; la regla de handoff detecta «hablar con una persona»."
+    },
+    {
+      "index": 5,
+      "trigger_option": null,
+      "inbound": null,
+      "outbound": {
+        "channel": "whatsapp",
+        "conversationId": "whatsapp:51900000001",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Hola, soy Carla, de ventas (en esta demo el mensaje está grabado). Para 5 kg te damos 10 % de descuento y emitimos factura. ¿A qué distrito lo enviamos?"
+          }
+        ],
+        "idempotencyKey": "human:whatsapp:51900000001:1796310390040:demo"
+      },
+      "degraded_parts": [
+        {
+          "type": "text",
+          "text": "Hola, soy Carla, de ventas (en esta demo el mensaje está grabado). Para 5 kg te damos 10 % de descuento y emitimos factura. ¿A qué distrito lo enviamos?"
+        }
+      ],
+      "payloads": [
+        {
+          "method": "POST /{phone_number_id}/messages",
+          "body": {
+            "messaging_product": "whatsapp",
+            "to": "51900000001",
+            "type": "text",
+            "text": {
+              "preview_url": false,
+              "body": "Hola, soy Carla, de ventas (en esta demo el mensaje está grabado). Para 5 kg te damos 10 % de descuento y emitimos factura. ¿A qué distrito lo enviamos?"
+            }
+          }
+        }
+      ],
+      "author": "human",
+      "handoff": false,
+      "trace_id": null,
+      "note": "Respuesta de una persona desde el panel: sale por la misma cola con reintentos."
+    }
+  ]
+}
