@@ -188,7 +188,7 @@ Deploying to Vercel needs the owner's login (`npx vercel login`) and approval. C
 |---|---|
 | `npm run lint` (ESLint, Next.js core web vitals + TypeScript) | No issues (2026-12-04) |
 | `npm run typecheck` | No errors (2026-12-04) |
-| `npm test` (Vitest) | 188 passing in 15 files (2026-12-04) |
+| `npm test` (Vitest) | 209 passing in 16 files (2026-12-04) |
 | `npm run check-demos` | 4 / 4 demos meet the data contract |
 | `npm run build` | Succeeds with no warnings |
 | CI | Lint, typecheck, tests, contract check and build on every push to `main`, `staging`, `develop` and every pull request; a second job builds the Docker image and smoke-tests two pages |
@@ -201,13 +201,15 @@ Deploying to Vercel needs the owner's login (`npx vercel login`) and approval. C
 
 | Measure | Result | Source |
 |---|---|---|
+| Agent Arena leaderboard (Ollama, 8 tasks) | `deepseek-r1:8b` 0.755, `llama3.2:3b` 0.721, `qwen3:4b` (think off) + 8 ACE rules 0.505, `qwen3:4b` (think off) 0.302; each judged by a model of another family | `public/demos/agent-arena/leaderboard.json`; Claude, Gemini and DeepSeek MaaS rows stay "pending real run" |
+| Agent Arena ACE before/after | +0.203 with 95 % CI [-0.075, 0.578]: **not conclusive**; the 8 rules are proposals, not approved | `ace.json`; judge agreement still pending human labels |
 | Agent Forge validator in the browser vs. the project's own validation | Same valid / invalid verdict on all 10 exported `agent.yaml` examples | `src/lib/agent-forge/adapt.test.ts` on the real export |
 | ragmark live search vs. the project's recorded queries | 30 / 30 queries with the same top-5 and the same BM25, vector and RRF scores | `src/lib/ragmark/adapt.test.ts` on the real export |
 | Lighthouse, desktop | 98-100 in performance, accessibility, best practices and SEO on all pages | Lighthouse 12, local production build, 2026-12-04 |
 | Lighthouse, mobile | Accessibility 100, best practices 96-100, SEO 100; performance 80-97 | Same runs; the machine was at 90-100 % CPU, re-check on the deployed site |
 | Layout | No horizontal scroll at 360, 390 and 1440 px on any page | Checked in the browser, 2026-12-04 |
 
-Current data origin: Agent Forge, ragmark and Bot Gateway show their projects' real exports; Agent Arena shows synthetic fixtures until its export arrives.
+Current data origin: all four demos show their projects' real exports (Ollama runs and local computations). Synthetic fixtures remain in `fixtures/` as a fallback and for tests.
 
 ## 10. Try it
 
@@ -239,7 +241,7 @@ Step-by-step local guide, tested: [`docs/LOCAL-DEMO.md`](docs/LOCAL-DEMO.md).
 
 ## 11. Roadmap
 
-- **v0.2:** real Agent Arena export; first Vercel deploy and Lighthouse on the live site; English version of the site.
+- **v0.2:** first Vercel deploy and Lighthouse on the live site; English version of the site.
 - **v0.3:** one combined demo where Forge uses ragmark as a tool and Arena scores it; paid runs for Claude and Gemini once spending is approved.
 - **Known limitations:** free-text vector search in ragmark works only when the exported embedder can run in the browser; Bot Gateway's export uses a deterministic test double, so its channels show text-only replies.
 
@@ -372,6 +374,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 **AI Engineer Portfolio** es la plataforma que reúne cuatro proyectos open-source sobre agentes de IA y cuenta una sola historia: **crear** agentes (Agent Forge), darles **conocimiento** (ragmark), llevarlos a los **canales** (Bot Gateway) y **medirlos y mejorarlos** (Agent Arena). Cada proyecto tiene su página con pitch, arquitectura, stack, video y una demo que corre en el navegador, sin claves ni gasto.
 
 - **Honestidad de datos:** cada traza muestra su origen (`ollama:*`, `local:*`, `synthetic` o `live:*`). Claude y Gemini figuran como "pendiente de corrida real" hasta que haya una corrida pagada.
-- **Calidad:** 188 pruebas automáticas, lint y typecheck limpios, build sin warnings y CI en cada push.
+- **Calidad:** 209 pruebas automáticas, lint y typecheck limpios, build sin warnings y CI en cada push.
 - **Probarlo:** `npm install` y `npm run dev`, o `docker compose -f infra/docker-compose.yml up --build`.
-- **Pendiente:** primer despliegue en Vercel (falta el login del dueño), export real de Agent Arena, y medir Lighthouse móvil en el sitio desplegado.
+- **Pendiente:** primer despliegue en Vercel (falta el login del dueño), etiquetas humanas para auditar al juez de Agent Arena, y medir Lighthouse móvil en el sitio desplegado.
