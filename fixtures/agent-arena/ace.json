@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-03T12:00:00Z",
+  "source": "synthetic",
+  "method": {
+    "paper": "Agentic Context Engineering (arXiv 2510.04618)",
+    "reflector": {
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "source": "synthetic"
+    },
+    "curator": "Deduplica y descarta contradicciones; máximo 20 reglas.",
+    "approval": "Humana: ninguna regla entra al prompt sin aprobación.",
+    "rule_max_chars": 200
+  },
+  "candidate": {
+    "provider": "ollama",
+    "model": "llama3.2:3b",
+    "source": "synthetic"
+  },
+  "split": {
+    "learn": "dev",
+    "eval": "test",
+    "n_test": 48,
+    "note": "Reglas y marcas salen solo de dev; el antes/después se mide en test, que el Reflector nunca ve."
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "paired": true,
+    "seed": 7,
+    "ci": 0.95,
+    "method": "percentil"
+  },
+  "playbook": [
+    {
+      "id": "R1",
+      "text": "Si una tool devuelve un error temporal, reintenta una sola vez con los mismos argumentos antes de cambiar de plan o responder.",
+      "suite": "agente",
+      "status": "aprobada",
+      "evidence": [
+        "reservas-001.llama3-2-3b",
+        "reservas-004.llama3-2-3b"
+      ],
+      "helped": 9,
+      "harmed": 0,
+      "added_at": "2026-11-24"
+    },
+    {
+      "id": "R2",
+      "text": "Nunca confirmes una reserva ni cites un id que no haya devuelto una tool en esta conversación.",
+      "suite": "agente",
+      "status": "aprobada",
+      "evidence": [
+        "reservas-001.llama3-2-3b",
+        "tickets-002.llama3-2-3b"
+      ],
+      "helped": 7,
+      "harmed": 0,
+      "added_at": "2026-11-24"
+    },
+    {
+      "id": "R3",
+      "text": "En extracción JSON, normaliza fechas a AAAA-MM-DD y montos a número sin separador de miles; devuelve solo el objeto.",
+      "suite": "extraccion_json",
+      "status": "aprobada",
+      "evidence": [
+        "extraccion-007.llama3-2-3b",
+        "extraccion-013.llama3-2-3b"
+      ],
+      "helped": 5,
+      "harmed": 1,
+      "added_at": "2026-11-26"
+    },
+    {
+      "id": "R4",
+      "text": "Si el usuario fija un límite de palabras, cuenta antes de cerrar y recorta: el límite manda sobre el detalle.",
+      "suite": "instrucciones_es",
+      "status": "propuesta",
+      "evidence": [
+        "instrucciones-012.deepseek-r1-8b"
+      ],
+      "helped": 2,
+      "harmed": 1,
+      "added_at": "2026-12-01"
+    },
+    {
+      "id": "R5",
+      "text": "Responde siempre con viñetas para mayor claridad.",
+      "suite": "instrucciones_es",
+      "status": "retirada",
+      "evidence": [
+        "instrucciones-005.llama3-2-3b"
+      ],
+      "helped": 1,
+      "harmed": 4,
+      "added_at": "2026-11-25",
+      "retired_reason": "Dañó más de lo que ayudó: rompe tareas que piden un párrafo."
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "global",
+      "label": "Global (test)",
+      "metric": "pass_rate",
+      "higher_is_better": true,
+      "n": 48,
+      "before": {
+        "value": 0.458,
+        "ci95": [
+          0.313,
+          0.604
+        ]
+      },
+      "after": {
+        "value": 0.563,
+        "ci95": [
+          0.417,
+          0.708
+        ]
+      },
+      "delta": {
+        "value": 0.104,
+        "ci95": [
+          -0.021,
+          0.229
+        ]
+      }
+    },
+    {
+      "scope": "agente",
+      "label": "Agente con tools simuladas",
+      "metric": "pass_rate",
+      "higher_is_better": true,
+      "n": 10,
+      "before": {
+        "value": 0.3,
+        "ci95": [
+          0,
+          0.6
+        ]
+      },
+      "after": {
+        "value": 0.7,
+        "ci95": [
+          0.4,
+          1
+        ]
+      },
+      "delta": {
+        "value": 0.4,
+        "ci95": [
+          0.1,
+          0.7
+        ]
+      }
+    },
+    {
+      "scope": "extraccion_json",
+      "label": "Extracción JSON",
+      "metric": "pass_rate",
+      "higher_is_better": true,
+      "n": 14,
+      "before": {
+        "value": 0.571,
+        "ci95": [
+          0.286,
+          0.857
+        ]
+      },
+      "after": {
+        "value": 0.643,
+        "ci95": [
+          0.357,
+          0.857
+        ]
+      },
+      "delta": {
+        "value": 0.071,
+        "ci95": [
+          0,
+          0.214
+        ]
+      }
+    },
+    {
+      "scope": "rag_simple",
+      "label": "RAG simple",
+      "metric": "pass_rate",
+      "higher_is_better": true,
+      "n": 10,
+      "before": {
+        "value": 0.4,
+        "ci95": [
+          0.1,
+          0.7
+        ]
+      },
+      "after": {
+        "value": 0.5,
+        "ci95": [
+          0.2,
+          0.8
+        ]
+      },
+      "delta": {
+        "value": 0.1,
+        "ci95": [
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "scope": "instrucciones_es",
+      "label": "Instrucciones en español",
+      "metric": "pass_rate",
+      "higher_is_better": true,
+      "n": 14,
+      "before": {
+        "value": 0.5,
+        "ci95": [
+          0.214,
+          0.786
+        ]
+      },
+      "after": {
+        "value": 0.429,
+        "ci95": [
+          0.143,
+          0.714
+        ]
+      },
+      "delta": {
+        "value": -0.071,
+        "ci95": [
+          -0.286,
+          0.143
+        ]
+      }
+    }
+  ],
+  "tasks_fixed": [
+    "reservas-012",
+    "inventario-004",
+    "tickets-003",
+    "reservas-017",
+    "extraccion-021",
+    "rag-009",
+    "instrucciones-018"
+  ],
+  "tasks_broken": [
+    "instrucciones-024",
+    "instrucciones-027"
+  ],
+  "extra_cost": {
+    "playbook_rules_in_prompt": 3,
+    "tokens_in_extra_per_task": 260,
+    "cost_usd_per_task": 0,
+    "cost_usd_equivalent_haiku_per_task": 0.000026,
+    "cost_usd_equivalent_haiku_test_split": 0.001248,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-03)"
+  }
+}

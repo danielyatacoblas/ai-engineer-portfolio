@@ -1,0 +1,48 @@
+{
+  "id": "instrucciones-012.llama3-2-3b",
+  "title": "Aviso con restricciones · llama3.2:3b",
+  "source": "synthetic",
+  "provider": "ollama",
+  "model": "llama3.2:3b",
+  "input": "Escribe un aviso para clientes: desde el lunes 15 de diciembre atendemos de 9:00 a 18:00. Máximo 40 palabras, tono cordial, no uses la palabra \"garantizado\" y termina con una pregunta.",
+  "steps": [
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "started_ms": 0,
+      "duration_ms": 760,
+      "tokens_in": 209,
+      "tokens_out": 48,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Redacta el aviso en una pasada.",
+      "data": {
+        "ttft_ms": 150,
+        "finish_reason": "stop"
+      }
+    },
+    {
+      "type": "message",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "started_ms": 760,
+      "duration_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd_estimated": null,
+      "price_source": null,
+      "content": "Querido cliente: desde el lunes 15 de diciembre atendemos de 9:00 a 18:00. Su buena atención está garantizada con nuestro equipo de siempre. ¿Nos visita esta semana?",
+      "data": {}
+    }
+  ],
+  "output": "Querido cliente: desde el lunes 15 de diciembre atendemos de 9:00 a 18:00. Su buena atención está garantizada con nuestro equipo de siempre. ¿Nos visita esta semana?",
+  "metrics": {
+    "latency_ms": 760,
+    "ttft_ms": 150,
+    "tokens_total": 257,
+    "cost_usd_estimated": 0,
+    "cost_usd_equivalent_haiku": 0.0000449,
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (consultado 2026-12-03)"
+  }
+}
