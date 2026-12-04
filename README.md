@@ -176,7 +176,7 @@ flowchart LR
 
 | File | Use |
 |---|---|
-| [`infra/Dockerfile`](infra/Dockerfile) | Production image (Node 24, `next start`), no environment variables needed |
+| [`infra/Dockerfile`](infra/Dockerfile) | Production image (Node 24, `next start`), no environment variables needed; built and smoke-tested in CI |
 | [`infra/docker-compose.yml`](infra/docker-compose.yml) | `docker compose -f infra/docker-compose.yml up --build` serves the site on `localhost:3000` |
 | [`infra/vercel.json`](infra/vercel.json) | Template for Vercel Hobby with security headers; documented, not applied |
 
@@ -191,7 +191,7 @@ Deploying to Vercel needs the owner's login (`npx vercel login`) and approval. C
 | `npm test` (Vitest) | 177 passing in 14 files (2026-12-04) |
 | `npm run check-demos` | 4 / 4 demos meet the data contract |
 | `npm run build` | Succeeds with no warnings |
-| CI | Lint, typecheck, tests, contract check and build on every push to `main`, `staging`, `develop` and every pull request |
+| CI | Lint, typecheck, tests, contract check and build on every push to `main`, `staging`, `develop` and every pull request; a second job builds the Docker image and smoke-tests two pages |
 
 - **Contract and honesty:** `source` classification, "pending real run" for Claude and Gemini, contract validation of every fixture and export.
 - **Per demo:** YAML-to-line error mapping and provider rules (Forge); BM25 against hand-computed values, RRF, browser embedder equal to the project's Python one (ragmark); channel degradation and payloads (Bot Gateway); leaderboard order, ACE verdict, kappa verdict (Arena); server render of every demo with fixtures and real exports.
@@ -322,6 +322,10 @@ gitGraph
    commit id: "Changelog and release notes"
    checkout develop
    merge chore/release-0.1.0
+   branch chore/docker-ci
+   commit id: "CI builds and smoke-tests the image"
+   checkout develop
+   merge chore/docker-ci
    checkout staging
    merge develop
    checkout main
