@@ -1,0 +1,148 @@
+{
+  "format": "ragmark-bench/1",
+  "generated_at": "2026-12-03T00:00:00Z",
+  "source": "synthetic",
+  "dataset": {
+    "name": "ragmark-fixture-es",
+    "lang": "es",
+    "n_docs": 12,
+    "n_chunks": 36,
+    "n_questions": 10,
+    "license": "CC0-1.0"
+  },
+  "notes": [
+    "Corpus y preguntas de ejemplo (tienda ficticia), no MIRACL ni SQuAD: sirve para ver el formato, no para sacar conclusiones.",
+    "Filas medidas con el mismo motor TypeScript del navegador y el embedder fake:256 (hashing, sin semántica real).",
+    "Latencia: mediana de recuperación en proceso (Node, CPU local), sin red ni generación.",
+    "USD por 1.000 consultas: solo recuperación local, sin generación; por eso es 0."
+  ],
+  "metrics": [
+    {
+      "key": "recall_at_5",
+      "label": "Recall@5",
+      "better": "higher",
+      "note": "A nivel documento."
+    },
+    {
+      "key": "mrr",
+      "label": "MRR@10",
+      "better": "higher"
+    },
+    {
+      "key": "faithfulness",
+      "label": "Faithfulness",
+      "better": "higher",
+      "note": "Juez LLM por afirmaciones."
+    },
+    {
+      "key": "latency_p50_ms",
+      "label": "Latencia p50",
+      "better": "lower",
+      "unit": "ms"
+    },
+    {
+      "key": "usd_per_1k",
+      "label": "USD / 1.000 consultas",
+      "better": "lower",
+      "unit": "USD"
+    }
+  ],
+  "rows": [
+    {
+      "id": "C1",
+      "config": "Solo vector",
+      "description": "Coseno sobre embeddings fake:256.",
+      "status": "ok",
+      "source": "synthetic",
+      "dataset": "ragmark-fixture-es (12 docs, 10 preguntas)",
+      "n_questions": 10,
+      "recall_at_5": 1,
+      "mrr": 0.92,
+      "faithfulness": null,
+      "latency_p50_ms": 0.036,
+      "usd_per_1k": 0,
+      "null_reasons": {
+        "faithfulness": "Requiere un juez LLM; esta corrida no genera respuestas."
+      }
+    },
+    {
+      "id": "C2",
+      "config": "Solo BM25",
+      "description": "Okapi BM25, k1 = 1,2 y b = 0,75.",
+      "status": "ok",
+      "source": "synthetic",
+      "dataset": "ragmark-fixture-es (12 docs, 10 preguntas)",
+      "n_questions": 10,
+      "recall_at_5": 1,
+      "mrr": 1,
+      "faithfulness": null,
+      "latency_p50_ms": 0.031,
+      "usd_per_1k": 0,
+      "null_reasons": {
+        "faithfulness": "Requiere un juez LLM; esta corrida no genera respuestas."
+      }
+    },
+    {
+      "id": "C3",
+      "config": "Híbrido RRF",
+      "description": "BM25 + vector, RRF k = 60 sobre el top-20 de cada uno.",
+      "status": "ok",
+      "source": "synthetic",
+      "dataset": "ragmark-fixture-es (12 docs, 10 preguntas)",
+      "n_questions": 10,
+      "recall_at_5": 1,
+      "mrr": 1,
+      "faithfulness": null,
+      "latency_p50_ms": 0.031,
+      "usd_per_1k": 0,
+      "null_reasons": {
+        "faithfulness": "Requiere un juez LLM; esta corrida no genera respuestas."
+      }
+    },
+    {
+      "id": "C5",
+      "config": "Híbrido + reranker",
+      "description": "C3 más un reranker cross-encoder sobre el top-20.",
+      "status": "pending",
+      "pending_reason": "Pendiente: requiere gasto (Voyage rerank) o aprobar la descarga de un reranker local.",
+      "source": "synthetic",
+      "dataset": "ragmark-fixture-es (12 docs, 10 preguntas)",
+      "n_questions": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "faithfulness": null,
+      "latency_p50_ms": null,
+      "usd_per_1k": null
+    },
+    {
+      "id": "C6",
+      "config": "Modo completo",
+      "description": "Todo el corpus en el contexto del generador, sin recuperación.",
+      "status": "pending",
+      "pending_reason": "Pendiente: requiere gasto (generación con Claude Haiku 5.5).",
+      "source": "synthetic",
+      "dataset": "ragmark-fixture-es (12 docs, 10 preguntas)",
+      "n_questions": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "faithfulness": null,
+      "latency_p50_ms": null,
+      "usd_per_1k": null
+    },
+    {
+      "id": "V1",
+      "config": "Vertex AI RAG Engine",
+      "description": "Servicio gestionado de Google Cloud con gemini-embedding-001.",
+      "status": "pending",
+      "pending_reason": "Pendiente: requiere gasto (Vertex AI).",
+      "source": "synthetic",
+      "dataset": "ragmark-fixture-es (12 docs, 10 preguntas)",
+      "n_questions": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "faithfulness": null,
+      "latency_p50_ms": null,
+      "usd_per_1k": null
+    }
+  ]
+}

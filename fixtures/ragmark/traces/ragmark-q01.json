@@ -1,0 +1,104 @@
+{
+  "id": "ragmark-q01",
+  "title": "RAG híbrido: ¿Cuántos días tengo para devolver un producto?",
+  "source": "synthetic",
+  "input": "¿Cuántos días tengo para devolver un producto?",
+  "provider": "ollama",
+  "model": "llama3.2:3b",
+  "steps": [
+    {
+      "type": "retrieval",
+      "provider": null,
+      "model": null,
+      "started_ms": 0,
+      "duration_ms": 4,
+      "content": "BM25 + vector (fake:256) con RRF k=60; 5 chunks al contexto.",
+      "data": {
+        "method": "hybrid",
+        "rrf_k": 60,
+        "top_n": 20,
+        "hits": [
+          {
+            "chunk_id": "devoluciones.md#plazo-y-condiciones",
+            "bm25": 5.5185,
+            "bm25_rank": 1,
+            "vector": 0.2429,
+            "vector_rank": 1,
+            "rrf": 0.03279,
+            "rrf_rank": 1
+          },
+          {
+            "chunk_id": "cambios.md#plazo-para-cambiar",
+            "bm25": 3.2843,
+            "bm25_rank": 2,
+            "vector": 0.1865,
+            "vector_rank": 3,
+            "rrf": 0.032,
+            "rrf_rank": 2
+          },
+          {
+            "chunk_id": "garantia.md#como-usar-la-garantia",
+            "bm25": 3.1578,
+            "bm25_rank": 3,
+            "vector": 0.2342,
+            "vector_rank": 2,
+            "rrf": 0.032,
+            "rrf_rank": 3
+          },
+          {
+            "chunk_id": "producto-danado.md#reportar-el-problema",
+            "bm25": 2.0433,
+            "bm25_rank": 5,
+            "vector": 0.144,
+            "vector_rank": 5,
+            "rrf": 0.03077,
+            "rrf_rank": 4
+          },
+          {
+            "chunk_id": "devoluciones.md#reembolso",
+            "bm25": 2.2829,
+            "bm25_rank": 4,
+            "vector": 0.1265,
+            "vector_rank": 7,
+            "rrf": 0.03055,
+            "rrf_rank": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "started_ms": 4,
+      "duration_ms": 2600,
+      "tokens_in": 279,
+      "tokens_out": 52,
+      "cost_usd_estimated": 0,
+      "price_source": null,
+      "content": "Tienes 30 días calendario desde la entrega, con el producto sin uso, con etiquetas y en su empaque original [1]. Después de la revisión, el reembolso vuelve al mismo medio de pago en 5 a 10 días hábiles [2].",
+      "data": {
+        "nota": "Traza de ejemplo hecha a mano: la respuesta no salió de un modelo. Tokens estimados como caracteres / 4.",
+        "citations": [
+          {
+            "marker": "[1]",
+            "chunk_id": "devoluciones.md#plazo-y-condiciones"
+          },
+          {
+            "marker": "[2]",
+            "chunk_id": "devoluciones.md#reembolso"
+          }
+        ]
+      }
+    }
+  ],
+  "output": "Tienes 30 días calendario desde la entrega, con el producto sin uso, con etiquetas y en su empaque original [1]. Después de la revisión, el reembolso vuelve al mismo medio de pago en 5 a 10 días hábiles [2].",
+  "metrics": {
+    "latency_ms": 2604,
+    "ttft_ms": 900,
+    "tokens_total": 331,
+    "cost_usd_estimated": 0,
+    "cost_usd_equivalent_haiku": null,
+    "price_source": null
+  }
+}
