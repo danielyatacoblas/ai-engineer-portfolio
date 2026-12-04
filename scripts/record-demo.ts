@@ -92,7 +92,7 @@ async function main() {
     await scrollTo(page, "#demo");
     await caption(page, "La spec se valida en el navegador contra su JSON Schema");
     await scrollBy(page, 260);
-    await page.getByRole("button", { name: /inv[aá]lido/i }).first().click();
+    await page.getByRole("button", { name: /misspelled|inv[aá]lido/i }).first().click();
     await caption(page, "Un YAML inválido: cada error con su línea, antes de llegar a producción");
     await wait(3000);
     await page.getByRole("button", { name: /reproducir/i }).first().scrollIntoViewIfNeeded();
