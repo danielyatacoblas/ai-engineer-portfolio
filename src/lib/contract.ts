@@ -49,7 +49,8 @@ export interface ManifestItem {
   title: string;
   kind: string;
   path: string;
-  source: string;
+  /** Obligatorio en trazas; opcional en archivos del proyecto (schema, YAML). */
+  source?: string;
 }
 
 export interface Manifest {
@@ -148,8 +149,13 @@ export function contractErrors(kind: "manifest" | "trace", value: unknown): stri
     need("items", "array");
     for (const [i, it] of ((o.items as unknown[]) ?? []).entries()) {
       const r = it as Record<string, unknown>;
-      for (const k of ["id", "title", "kind", "path", "source"]) {
+      for (const k of ["id", "title", "kind", "path"]) {
         if (typeof r?.[k] !== "string") errs.push(`manifest.items[${i}].${k}: se esperaba string`);
+      }
+      // `source` es obligatorio en trazas (salidas de un modelo). En archivos del
+      // proyecto (schema, YAML de ejemplo) es opcional: no salen de un modelo.
+      if (r?.kind === "trace" ? typeof r?.source !== "string" : r?.source != null && typeof r.source !== "string") {
+        errs.push(`manifest.items[${i}].source: se esperaba string`);
       }
     }
   } else {

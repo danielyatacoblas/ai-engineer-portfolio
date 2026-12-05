@@ -471,7 +471,7 @@ export async function loadBotGatewayData(manifest: Manifest, readJson: ReadJson,
   return {
     conversations,
     traces,
-    sources: [...new Set(refs.map((r) => r.item.source))],
+    sources: [...new Set(refs.flatMap((r) => (r.item.source ? [r.item.source] : [])))],
     honesty: manifestHonesty(manifest),
     paid: paidProviderStatus(traces),
     widget,

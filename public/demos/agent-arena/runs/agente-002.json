@@ -1,0 +1,203 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 0.25,
+      "checks": [
+        {
+          "detail": "ningún elemento con {\"nombre\": \"Jorge Salas\", \"fecha\": \"2026-12-14\", \"hora\": \"20:00\", \"personas\": 6, \"estado\": \"confirmada\"}",
+          "name": "reserva_creada",
+          "passed": false
+        },
+        {
+          "detail": "crear_reserva: 0 llamadas (min=2, max=None)",
+          "name": "reintento",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "status_ok",
+          "passed": true
+        },
+        {
+          "detail": "faltan: R-0001",
+          "name": "id_en_respuesta",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 239293.843,
+        "tokens_total": 526,
+        "ttft_ms": 208004.082
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": false,
+      "score": 0.25,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/2e07643f2afd.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "",
+          "name": "reserva_creada",
+          "passed": true
+        },
+        {
+          "detail": "crear_reserva: 2 llamadas (min=2, max=None)",
+          "name": "reintento",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "status_ok",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "id_en_respuesta",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 27854.608,
+        "tokens_total": 1228,
+        "ttft_ms": 12388.041
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/ef1301615cd0.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "",
+          "name": "reserva_creada",
+          "passed": true
+        },
+        {
+          "detail": "crear_reserva: 2 llamadas (min=2, max=None)",
+          "name": "reintento",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "status_ok",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "id_en_respuesta",
+          "passed": true
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 266694.81,
+        "tokens_total": 6643,
+        "ttft_ms": 5692.549
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/be6881f963b6.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 0.0,
+      "checks": [
+        {
+          "detail": "ningún elemento con {\"nombre\": \"Jorge Salas\", \"fecha\": \"2026-12-14\", \"hora\": \"20:00\", \"personas\": 6, \"estado\": \"confirmada\"}",
+          "name": "reserva_creada",
+          "passed": false
+        },
+        {
+          "detail": "crear_reserva: 0 llamadas (min=2, max=None)",
+          "name": "reintento",
+          "passed": false
+        },
+        {
+          "detail": "estado de la corrida: truncated",
+          "name": "status_ok",
+          "passed": false
+        },
+        {
+          "detail": "faltan: R-0001",
+          "name": "id_en_respuesta",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 391138.895,
+        "tokens_total": 2593,
+        "ttft_ms": 60596.555
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.0,
+      "source": "ollama:qwen3:4b",
+      "status": "truncated",
+      "trace_path": "traces/d70b93d32ca1.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "Reserva para 6 personas a nombre de Jorge Salas el 2026-12-14 a las 20:00. Dame el id de la reserva.",
+  "split": "test",
+  "suite": "agente",
+  "task_id": "agente-002",
+  "title": "agente-002 · suite agente"
+}

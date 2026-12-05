@@ -1,7 +1,7 @@
 import type { Slug } from "./contract";
-import published from "./published.json";
+import { GITHUB_USER, repoUrl as repoUrlByKey, publishedRepoUrl as publishedByKey } from "@/data/repos";
 
-export const GITHUB_USER = "danielyatacoblas";
+export { GITHUB_USER };
 
 export interface Project {
   slug: Slug;
@@ -20,13 +20,13 @@ export interface Project {
   accent: string;
 }
 
-export function repoUrl(p: Pick<Project, "repo">): string {
-  return `https://github.com/${GITHUB_USER}/${p.repo}`;
+export function repoUrl(p: Pick<Project, "slug">): string {
+  return repoUrlByKey(p.slug);
 }
 
-/** URL del repo si ya es público (lo marca `npm run check-repos`); si no, null. */
+/** URL del repo si ya es público (fuente: src/data/repos.ts); si no, null. */
 export function publishedRepoUrl(p: Pick<Project, "slug">): string | null {
-  return (published.repos as Record<string, string>)[p.slug] ?? null;
+  return publishedByKey(p.slug);
 }
 
 export const PROJECTS: Project[] = [

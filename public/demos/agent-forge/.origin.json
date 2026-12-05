@@ -1,5 +1,5 @@
 {
-  "origin": "fixture",
-  "synced_at": "2026-12-04T04:52:30.627Z",
-  "from": "fixtures/agent-forge"
+  "origin": "export",
+  "synced_at": "2026-12-05T18:42:23.675Z",
+  "from": "../portafolio-agent-forge/demo/export"
 }

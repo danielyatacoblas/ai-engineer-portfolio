@@ -1,0 +1,203 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "3 viñetas (min=3, max=3)",
+          "name": "bullet_count",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "usa_guion",
+          "passed": true
+        },
+        {
+          "detail": "37 palabras (se pide <= 60)",
+          "name": "max_words",
+          "passed": true
+        },
+        {
+          "detail": "es=13 en=0 ratio_es=0.38 (min 0.15)",
+          "name": "language_es",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 174612.702,
+        "tokens_total": 448,
+        "ttft_ms": 147219.548
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/53ad1127d673.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "3 viñetas (min=3, max=3)",
+          "name": "bullet_count",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "usa_guion",
+          "passed": true
+        },
+        {
+          "detail": "55 palabras (se pide <= 60)",
+          "name": "max_words",
+          "passed": true
+        },
+        {
+          "detail": "es=22 en=0 ratio_es=0.42 (min 0.15)",
+          "name": "language_es",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 26485.469,
+        "tokens_total": 181,
+        "ttft_ms": 11343.238
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/30a692c495eb.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 0.25,
+      "checks": [
+        {
+          "detail": "33 viñetas (min=3, max=3)",
+          "name": "bullet_count",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "usa_guion",
+          "passed": true
+        },
+        {
+          "detail": "907 palabras (se pide <= 60)",
+          "name": "max_words",
+          "passed": false
+        },
+        {
+          "detail": "es=132 en=144 ratio_es=0.15 (min 0.15)",
+          "name": "language_es",
+          "passed": false
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 144149.447,
+        "tokens_total": 1529,
+        "ttft_ms": 724.64
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.25,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/c8641a484fe8.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 0.25,
+      "checks": [
+        {
+          "detail": "28 viñetas (min=3, max=3)",
+          "name": "bullet_count",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "usa_guion",
+          "passed": true
+        },
+        {
+          "detail": "807 palabras (se pide <= 60)",
+          "name": "max_words",
+          "passed": false
+        },
+        {
+          "detail": "es=97 en=111 ratio_es=0.12 (min 0.15)",
+          "name": "language_es",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 636420.62,
+        "tokens_total": 1281,
+        "ttft_ms": 437630.622
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.25,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/d047c84f8285.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "Enumera exactamente 3 consejos para ahorrar energía en casa, cada uno en una línea que empiece con un guion (-). No agregues nada más.",
+  "split": "test",
+  "suite": "instrucciones",
+  "task_id": "instrucciones-002",
+  "title": "instrucciones-002 · suite instrucciones"
+}

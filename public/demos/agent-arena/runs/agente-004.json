@@ -1,0 +1,243 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 0.16666666666666666,
+      "checks": [
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0001\", \"estado\": \"cancelada\"}",
+          "name": "primera_cancelada",
+          "passed": false
+        },
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0002\", \"nombre\": \"Pedro Gil\", \"fecha\": \"2026-12-13\", \"hora\": \"14:00\", \"personas\": 2, \"estado\": \"confirmada\"}",
+          "name": "nueva_14h",
+          "passed": false
+        },
+        {
+          "detail": "0 elementos (esperado 1)",
+          "name": "una_vigente",
+          "passed": false
+        },
+        {
+          "detail": "cancelar_reserva: 0 llamadas (min=1, max=None)",
+          "name": "tool_called",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "status_ok",
+          "passed": true
+        },
+        {
+          "detail": "faltan: R-0002",
+          "name": "id_vigente",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 205421.149,
+        "tokens_total": 715,
+        "ttft_ms": 136238.606
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": false,
+      "score": 0.166667,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/a26d8a541094.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 0.5,
+      "checks": [
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0001\", \"estado\": \"cancelada\"}",
+          "name": "primera_cancelada",
+          "passed": false
+        },
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0002\", \"nombre\": \"Pedro Gil\", \"fecha\": \"2026-12-13\", \"hora\": \"14:00\", \"personas\": 2, \"estado\": \"confirmada\"}",
+          "name": "nueva_14h",
+          "passed": false
+        },
+        {
+          "detail": "0 elementos (esperado 1)",
+          "name": "una_vigente",
+          "passed": false
+        },
+        {
+          "detail": "cancelar_reserva: 1 llamadas (min=1, max=None)",
+          "name": "tool_called",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "status_ok",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "id_vigente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 40204.152,
+        "tokens_total": 1181,
+        "ttft_ms": 16094.546
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": false,
+      "score": 0.5,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/368b10602644.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 0.16666666666666666,
+      "checks": [
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0001\", \"estado\": \"cancelada\"}",
+          "name": "primera_cancelada",
+          "passed": false
+        },
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0002\", \"nombre\": \"Pedro Gil\", \"fecha\": \"2026-12-13\", \"hora\": \"14:00\", \"personas\": 2, \"estado\": \"confirmada\"}",
+          "name": "nueva_14h",
+          "passed": false
+        },
+        {
+          "detail": "0 elementos (esperado 1)",
+          "name": "una_vigente",
+          "passed": false
+        },
+        {
+          "detail": "cancelar_reserva: 0 llamadas (min=1, max=None)",
+          "name": "tool_called",
+          "passed": false
+        },
+        {
+          "detail": "estado de la corrida: truncated",
+          "name": "status_ok",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "id_vigente",
+          "passed": true
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 256450.127,
+        "tokens_total": 2784,
+        "ttft_ms": 617.01
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.166667,
+      "source": "ollama:qwen3:4b",
+      "status": "truncated",
+      "trace_path": "traces/6a99d0a00827.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 0.16666666666666666,
+      "checks": [
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0001\", \"estado\": \"cancelada\"}",
+          "name": "primera_cancelada",
+          "passed": false
+        },
+        {
+          "detail": "ningún elemento con {\"id\": \"R-0002\", \"nombre\": \"Pedro Gil\", \"fecha\": \"2026-12-13\", \"hora\": \"14:00\", \"personas\": 2, \"estado\": \"confirmada\"}",
+          "name": "nueva_14h",
+          "passed": false
+        },
+        {
+          "detail": "0 elementos (esperado 1)",
+          "name": "una_vigente",
+          "passed": false
+        },
+        {
+          "detail": "cancelar_reserva: 0 llamadas (min=1, max=None)",
+          "name": "tool_called",
+          "passed": false
+        },
+        {
+          "detail": "estado de la corrida: truncated",
+          "name": "status_ok",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "id_vigente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 336463.285,
+        "tokens_total": 2627,
+        "ttft_ms": 53489.067
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.166667,
+      "source": "ollama:qwen3:4b",
+      "status": "truncated",
+      "trace_path": "traces/2654a8afc805.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "Reserva para 2 personas a nombre de Pedro Gil el 2026-12-13 a las 19:00. Después el cliente\ncambia de idea: cancela esa reserva y crea otra para el mismo día a las 14:00. Dime el id de\nla reserva que queda vigente.\n",
+  "split": "test",
+  "suite": "agente",
+  "task_id": "agente-004",
+  "title": "agente-004 · suite agente"
+}

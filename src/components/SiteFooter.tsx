@@ -1,4 +1,4 @@
-import { GITHUB_USER } from "@/lib/projects";
+import { GITHUB_USER, publishedRepoUrl } from "@/data/repos";
 
 export function SiteFooter() {
   return (
@@ -10,7 +10,7 @@ export function SiteFooter() {
             {GITHUB_USER}
           </a>{" "}
           · Código Apache-2.0 ·{" "}
-          <a href="https://github.com/danielyatacoblas/ai-engineer-portfolio" className="underline decoration-border-strong underline-offset-4 hover:text-fg">
+          <a href={publishedRepoUrl("hub") ?? `https://github.com/${GITHUB_USER}`} className="underline decoration-border-strong underline-offset-4 hover:text-fg">
             código de este sitio
           </a>
         </p>

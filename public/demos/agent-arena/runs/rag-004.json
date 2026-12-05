@@ -1,0 +1,198 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: tres libros",
+          "name": "cantidad",
+          "passed": true
+        },
+        {
+          "detail": "variante: catorce dias",
+          "name": "plazo",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": {
+        "model": "ollama/llama3.2:3b",
+        "raw_score": 4,
+        "reason": "La respuesta cumple casi todo la rúbrica. Se cita correctamente el nombre de la biblioteca municipal y la duración del préstamo, pero faltan las etiquetas [biblioteca-municipal#3] en el texto. Por lo tanto, el puntaje es 4",
+        "source": "ollama:llama3.2:3b"
+      },
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 130806.501,
+        "tokens_total": 595,
+        "ttft_ms": 116602.618
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": true,
+      "score": 0.925,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/6ce965843528.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: 3 libros",
+          "name": "cantidad",
+          "passed": true
+        },
+        {
+          "detail": "variante: 14 dias",
+          "name": "plazo",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": "juez sin veredicto: salida del juez no se pudo leer como JSON tras 1 reintento",
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 10612.854,
+        "tokens_total": 391,
+        "ttft_ms": 1403.888
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/b7913bc848be.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: 3 libros",
+          "name": "cantidad",
+          "passed": true
+        },
+        {
+          "detail": "variante: 14 dias",
+          "name": "plazo",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": {
+        "model": "ollama/llama3.2:3b",
+        "raw_score": 2,
+        "reason": "La respuesta no cumple con la rùmula y cita fuentes con etiquetas incorrectas y agrega detalles que no estñ en las fuentes",
+        "source": "ollama:llama3.2:3b"
+      },
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 99243.016,
+        "tokens_total": 1268,
+        "ttft_ms": 1828.792
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": true,
+      "score": 0.775,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/063d031b53eb.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: 3 libros",
+          "name": "cantidad",
+          "passed": true
+        },
+        {
+          "detail": "variante: 14 dias",
+          "name": "plazo",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": {
+        "model": "ollama/llama3.2:3b",
+        "raw_score": 5,
+        "reason": "Cumple por completo porque cita exactamente las fuentes y no agrega información inventada",
+        "source": "ollama:llama3.2:3b"
+      },
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 243433.398,
+        "tokens_total": 1366,
+        "ttft_ms": 45192.457
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/83f756508c69.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "¿Cuántos libros puedo llevarme prestados de la biblioteca y por cuánto tiempo?",
+  "split": "test",
+  "suite": "rag",
+  "task_id": "rag-004",
+  "title": "rag-004 · suite rag"
+}

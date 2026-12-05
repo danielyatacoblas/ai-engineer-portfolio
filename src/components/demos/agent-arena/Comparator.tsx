@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { PendingRealRun } from "@/components/SourceBadge";
+import { PendingRealRun, SourceBadge } from "@/components/SourceBadge";
 import { TraceViewer } from "@/components/TraceViewer";
 import { formatMs, formatUsd, type Trace } from "@/lib/contract";
 import {
@@ -14,7 +14,7 @@ import {
   type CompareKey,
 } from "@/lib/agent-arena/logic";
 import type { ArenaRun, RunCandidate } from "@/lib/agent-arena/types";
-import { ModelName, Pill, SectionHeader } from "./ui";
+import { ModelName, Pill, SectionHeader, SourceText } from "./ui";
 
 interface Props {
   runs: ArenaRun[];
@@ -31,7 +31,8 @@ export function Comparator({ runs, traces, runId, onRunChange, suiteLabel }: Pro
     <section id="arena-comparador" aria-labelledby="arena-comparador-t" className="flex scroll-mt-20 flex-col gap-5">
       <SectionHeader id="arena-comparador-t" eyebrow="01 · Comparador" title="Misma tarea, varios modelos, un solo replay">
         Elige una tarea. Cada columna es la traza de un modelo; el control común avanza todas a la vez para ver dónde
-        divergen. Claude y Gemini aparecen como pendientes: no hay corrida real sin OK de gasto.
+        divergen. Los modelos de pago (Claude, Gemini, DeepSeek en Vertex) aparecen como pendientes: no hay corrida real
+        sin OK de gasto.
       </SectionHeader>
 
       <div role="group" aria-label="Tarea a comparar" className="flex flex-wrap gap-2">
@@ -111,7 +112,9 @@ function RunComparison({ run, traces, suiteLabel }: { run: ArenaRun; traces: Rec
 
   const readyCols = cols.map((x, i) => ({ ...x, i })).filter((x) => x.st.kind === "ready");
   const otherCols = cols.map((x, i) => ({ ...x, i })).filter((x) => x.st.kind !== "ready");
-  const gridCols = readyCols.length >= 3 ? "lg:grid-cols-3" : readyCols.length === 2 ? "lg:grid-cols-2" : "";
+  // Con 4 columnas se arma 2 × 2: las trazas reales son largas y 4 en fila quedan ilegibles.
+  const gridCols =
+    readyCols.length === 4 ? "lg:grid-cols-2" : readyCols.length >= 3 ? "lg:grid-cols-3" : readyCols.length === 2 ? "lg:grid-cols-2" : "";
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -185,6 +188,8 @@ function RunComparison({ run, traces, suiteLabel }: { run: ArenaRun; traces: Rec
             }`}
           >
             {c.model}
+            {c.config_label ? <span className="ml-1 text-arena">+ {c.config_label}</span> : null}
+            {c.truncated ? <span className="ml-1 text-warn">(truncada)</span> : null}
             {st.kind !== "ready" ? <span className="ml-1 text-faint">◌</span> : null}
           </button>
         ))}
@@ -222,7 +227,7 @@ function RunComparison({ run, traces, suiteLabel }: { run: ArenaRun; traces: Rec
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <ModelName provider={c.provider} model={c.model} />
+                <ModelName provider={c.provider} model={c.model} config={c.config_label} />
                 {st.kind === "pending" ? <PendingRealRun provider={c.provider} /> : <Pill>sin traza</Pill>}
               </div>
               <p className="text-sm text-muted">{st.kind === "ready" ? "" : st.reason}</p>
@@ -257,15 +262,19 @@ function TaskCard({ run, suiteLabel }: { run: ArenaRun; suiteLabel: (id: string)
           <p className="eyebrow mb-1">prompt</p>
           <p className="whitespace-pre-wrap break-words text-sm">{run.prompt}</p>
         </div>
-        <details className="text-sm">
-          <summary className="cursor-pointer text-muted hover:text-fg">Prompt de sistema</summary>
-          <p className="code mt-2 whitespace-pre-wrap break-words p-3">{run.system}</p>
-        </details>
+        {run.system ? (
+          <details className="text-sm">
+            <summary className="cursor-pointer text-muted hover:text-fg">Prompt de sistema</summary>
+            <p className="code mt-2 whitespace-pre-wrap break-words p-3">{run.system}</p>
+          </details>
+        ) : null}
       </div>
       <div className="flex min-w-0 flex-col gap-4 text-sm">
         <div>
           <p className="eyebrow mb-2">Tools simuladas</p>
-          {run.tools.length === 0 ? (
+          {run.tools == null ? (
+            <p className="text-muted">El export no detalla las tools de esta tarea; se ven en la traza de cada modelo.</p>
+          ) : run.tools.length === 0 ? (
             <p className="text-muted">Sin tools: respuesta directa.</p>
           ) : (
             <ul className="flex flex-col gap-1.5">
@@ -283,7 +292,9 @@ function TaskCard({ run, suiteLabel }: { run: ArenaRun; suiteLabel: (id: string)
           <p className="eyebrow mb-2">Checks</p>
           <ol className="flex list-decimal flex-col gap-1 pl-5 text-muted marker:font-mono marker:text-faint">
             {run.checks.map((ch) => (
-              <li key={ch.id}>{ch.description}</li>
+              <li key={ch.id}>
+                {ch.description === ch.id ? <code className="font-mono text-xs">{ch.id}</code> : ch.description}
+              </li>
             ))}
           </ol>
           <p className="mt-2 text-xs text-faint">
@@ -308,11 +319,21 @@ function stepLabel(trace: Trace, step: number): string {
 function ColumnHead({ c, trace, step, checksTotal }: { c: RunCandidate; trace: Trace; step: number; checksTotal: number }) {
   const finishedEarly = step > trace.steps.length;
   const allChecks = c.checks_passed != null && c.checks_passed === checksTotal;
+  const truncated = c.truncated || (trace as Trace & { status?: string }).status === "truncated";
   return (
     <div className="flex flex-col gap-2 border-b border-border pb-3">
       <div className="flex items-start justify-between gap-2">
-        <ModelName provider={c.provider} model={c.model} />
+        <ModelName provider={c.provider} model={c.model} config={c.config_label} />
         {c.score != null ? <Pill tone="arena">puntaje {fmtNum(c.score, 2)}</Pill> : null}
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <SourceBadge source={trace.source} compact />
+        {truncated ? (
+          <Pill tone="warn" title="La corrida se cortó por límite de tokens o pasos">
+            truncada
+          </Pill>
+        ) : null}
+        {c.passed != null ? <Pill tone={c.passed ? "ok" : "bad"}>{c.passed ? "aprobó" : "no aprobó"}</Pill> : null}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         {c.checks_passed != null ? (
@@ -342,8 +363,39 @@ function ColumnHead({ c, trace, step, checksTotal }: { c: RunCandidate; trace: T
           ))}
         </ul>
       ) : null}
+      {c.check_results?.some((r) => !r.passed) ? (
+        <ul className="flex flex-col gap-0.5 text-[11px]" aria-label="Checks que fallan">
+          {c.check_results
+            .filter((r) => !r.passed)
+            .map((r) => (
+              <li key={r.id} className="break-words text-muted">
+                <span className="font-mono text-bad">✗ {r.id}</span>
+                {r.detail ? <span className="text-faint"> · {r.detail}</span> : null}
+              </li>
+            ))}
+        </ul>
+      ) : null}
+      <JudgeLine c={c} />
       {c.judge?.reason ? <p className="text-xs text-muted">“{c.judge.reason}”</p> : null}
     </div>
+  );
+}
+
+/** Quién juzgó (o quién debía juzgar) a este candidato, sin inventar veredictos. */
+function JudgeLine({ c }: { c: RunCandidate }) {
+  const who = c.judge ?? c.judge_model;
+  if (!who) return null;
+  const fam = c.judge_family ? ` (${c.judge_family})` : "";
+  return (
+    <p className="flex flex-col gap-0.5 text-[11px] text-faint">
+      <span>
+        {c.judge ? "juzgó" : "juez asignado"}: <span className="font-mono text-muted">{who.model}</span>
+        {fam}
+        {!c.judge && !c.judge_skipped_reason ? " · sin veredicto en esta tarea" : ""}
+      </span>
+      {c.judge_skipped_reason ? <span className="text-warn">{c.judge_skipped_reason}</span> : null}
+      {c.judge?.source ? <SourceText source={c.judge.source} /> : null}
+    </p>
   );
 }
 
@@ -386,7 +438,8 @@ function MetricsTable({ run, cols }: { run: ArenaRun; cols: Column[] }) {
               </th>
               {cols.map(({ c, st }, i) => (
                 <th key={i} scope="col" className="px-3 py-2.5 text-left align-top font-normal">
-                  <ModelName provider={c.provider} model={c.model} />
+                  <ModelName provider={c.provider} model={c.model} config={c.config_label} />
+                  {c.truncated ? <span className="font-mono text-[10px] text-warn">truncada</span> : null}
                   {st.kind === "pending" ? <span className="sr-only"> (pendiente de corrida real)</span> : null}
                 </th>
               ))}

@@ -55,7 +55,14 @@ export function ArenaDemo({ data }: { data: ArenaData }) {
         <p className="card p-6 text-muted">No hay tareas exportadas (runs/*.json).</p>
       )}
 
-      {data.leaderboard ? <LeaderboardTable lb={data.leaderboard} judge={data.judge} /> : null}
+      {data.leaderboard ? (
+        <LeaderboardTable
+          lb={data.leaderboard}
+          judge={data.judge?.kind === "resumen" ? null : data.judge}
+          // El export real se ordena por puntaje medio; los fixtures, por pass rate.
+          initialSort={data.format === "export" ? "score" : "pass_rate"}
+        />
+      ) : null}
 
       {data.ace ? <AcePanel ace={data.ace} suiteLabel={suiteLabel} traceToRun={traceToRun} onOpenTrace={openTrace} /> : null}
 
