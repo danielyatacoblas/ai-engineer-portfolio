@@ -14,6 +14,7 @@ All notable changes to this project are documented here. Format based on Keep a 
 ### Changed
 - Data contract: `source` is required on traces and optional on project files (schema, YAML examples).
 - Demo video and screenshots recorded again with the real Agent Forge export.
+- Agent Forge is public on GitHub: its page and links now point to `danielyatacoblas/agent-forge`, and its demo video is the v0.1.0 one.
 
 ## [0.1.1] - 2026-12-04
 
