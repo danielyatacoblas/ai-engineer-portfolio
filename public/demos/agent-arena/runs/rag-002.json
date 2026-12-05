@@ -1,0 +1,178 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: S/ 85",
+          "name": "tasa",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": {
+        "model": "ollama/llama3.2:3b",
+        "raw_score": 1,
+        "reason": "La respuesta no proporciona ninguna fuente de información para respaldar el costo de la licencia de funcionamiento de una librería de 80 m² de riesgo bajo. La respuesta parece ser una estimación o un dato inventado.",
+        "source": "ollama:llama3.2:3b"
+      },
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 185280.869,
+        "tokens_total": 889,
+        "ttft_ms": 171997.317
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": true,
+      "score": 0.7,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/b5e717f0fbf4.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: S/ 85",
+          "name": "tasa",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": "juez sin veredicto: salida del juez no se pudo leer como JSON tras 1 reintento",
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 6834.172,
+        "tokens_total": 443,
+        "ttft_ms": 1443.457
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/4edafd70c6a4.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: S/ 85",
+          "name": "tasa",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": {
+        "model": "ollama/llama3.2:3b",
+        "raw_score": 3,
+        "reason": "La respuesta cumple con las fuentes proporcionadas y cita correctamente la etiqueta [licencia-funcionamiento#2]. Sin embargo, al revisar el texto se nota que hay un error en la interpretacion de las fuentes. La respuesta no cita el texto correcto de la fuente, solo se menciona la etiqueta. También se nota que la respuesta se basa en una interpretacion del texto en lugar de citar el texto en sí. Por lo tanto, la respuesta no cumple perfectamente",
+        "source": "ollama:llama3.2:3b"
+      },
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 193380.149,
+        "tokens_total": 2007,
+        "ttft_ms": 2084.356
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": true,
+      "score": 0.85,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/841f0ddbcfc4.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "variante: S/ 85",
+          "name": "tasa",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "cita_fuente",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": {
+        "model": "ollama/llama3.2:3b",
+        "raw_score": 5,
+        "reason": "La respuesta cumple por completo con la rñbrica, citando fuentes precisas y proporcionando un enfoque claro y conciso",
+        "source": "ollama:llama3.2:3b"
+      },
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 235445.509,
+        "tokens_total": 1636,
+        "ttft_ms": 3291.147
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/3914c1d31141.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "Voy a abrir una librería de 80 m² de riesgo bajo. ¿Cuánto cuesta la licencia de funcionamiento?",
+  "split": "test",
+  "suite": "rag",
+  "task_id": "rag-002",
+  "title": "rag-002 · suite rag"
+}

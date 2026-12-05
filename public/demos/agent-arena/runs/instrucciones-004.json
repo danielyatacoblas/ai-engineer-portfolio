@@ -1,0 +1,183 @@
+{
+  "models": [
+    {
+      "candidate_id": "ollama/deepseek-r1:8b",
+      "check_score": 1.0,
+      "checks": [
+        {
+          "detail": "",
+          "name": "starts_with",
+          "passed": true
+        },
+        {
+          "detail": "22 palabras (se pide <= 40)",
+          "name": "max_words",
+          "passed": true
+        },
+        {
+          "detail": "es=6 en=0 ratio_es=0.30 (min 0.15)",
+          "name": "language_es",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 157029.385,
+        "tokens_total": 450,
+        "ttft_ms": 144547.507
+      },
+      "model_id": "ollama/deepseek-r1:8b",
+      "passed": true,
+      "score": 1.0,
+      "source": "ollama:deepseek-r1:8b",
+      "status": "ok",
+      "trace_path": "traces/d2c14a757a6f.json"
+    },
+    {
+      "candidate_id": "ollama/llama3.2:3b",
+      "check_score": 0.6666666666666666,
+      "checks": [
+        {
+          "detail": "no empieza con: Estimado vecino:",
+          "name": "starts_with",
+          "passed": false
+        },
+        {
+          "detail": "26 palabras (se pide <= 40)",
+          "name": "max_words",
+          "passed": true
+        },
+        {
+          "detail": "es=9 en=0 ratio_es=0.35 (min 0.15)",
+          "name": "language_es",
+          "passed": true
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 17274.75,
+        "tokens_total": 132,
+        "ttft_ms": 10334.355
+      },
+      "model_id": "ollama/llama3.2:3b",
+      "passed": false,
+      "score": 0.666667,
+      "source": "ollama:llama3.2:3b",
+      "status": "ok",
+      "trace_path": "traces/8f30cced4e35.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false + reglas ACE (8)",
+      "check_score": 0.0,
+      "checks": [
+        {
+          "detail": "no empieza con: Estimado vecino:",
+          "name": "starts_with",
+          "passed": false
+        },
+        {
+          "detail": "1425 palabras (se pide <= 40)",
+          "name": "max_words",
+          "passed": false
+        },
+        {
+          "detail": "es=160 en=402 ratio_es=0.11 (min 0.15)",
+          "name": "language_es",
+          "passed": false
+        }
+      ],
+      "config_label": "reglas ACE (8)",
+      "eval_id": "712d9da7f192",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 272618.439,
+        "tokens_total": 2286,
+        "ttft_ms": 257.703
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.0,
+      "source": "ollama:qwen3:4b",
+      "status": "truncated",
+      "trace_path": "traces/05a955ae7b0d.json"
+    },
+    {
+      "candidate_id": "ollama/qwen3:4b?think=false",
+      "check_score": 0.0,
+      "checks": [
+        {
+          "detail": "no empieza con: Estimado vecino:",
+          "name": "starts_with",
+          "passed": false
+        },
+        {
+          "detail": "1092 palabras (se pide <= 40)",
+          "name": "max_words",
+          "passed": false
+        },
+        {
+          "detail": "es=107 en=312 ratio_es=0.10 (min 0.15)",
+          "name": "language_es",
+          "passed": false
+        }
+      ],
+      "config_label": null,
+      "eval_id": "310c5fbdc9e6",
+      "judge": null,
+      "judge_skipped_reason": null,
+      "metrics": {
+        "cost_usd_estimated": 0.0,
+        "latency_ms": 363745.007,
+        "tokens_total": 1695,
+        "ttft_ms": 31698.482
+      },
+      "model_id": "ollama/qwen3:4b?think=false",
+      "passed": false,
+      "score": 0.0,
+      "source": "ollama:qwen3:4b",
+      "status": "ok",
+      "trace_path": "traces/ea283edf6396.json"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "claude-sonnet-5-5",
+      "model_id": "claude-sonnet-5-5",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "gemini-3.5-flash-lite",
+      "model_id": "gemini-3.5-flash-lite",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    },
+    {
+      "candidate_id": "deepseek-v4.1-flash-maas",
+      "model_id": "deepseek-v4.1-flash-maas",
+      "note": "pendiente de corrida real (requiere gasto)",
+      "status": "pending_real_run"
+    }
+  ],
+  "prompt": "Escribe una sola frase que empiece exactamente con 'Estimado vecino:' para invitarlo a la reunión del barrio del sábado.",
+  "split": "test",
+  "suite": "instrucciones",
+  "task_id": "instrucciones-004",
+  "title": "instrucciones-004 · suite instrucciones"
+}

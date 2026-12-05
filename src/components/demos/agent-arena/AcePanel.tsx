@@ -1,21 +1,37 @@
 "use client";
 
+import { SourceBadge } from "@/components/SourceBadge";
 import { formatUsd } from "@/lib/contract";
-import { ACE_VERDICT_LABEL, aceVerdict, fmtInterval, fmtPct, fmtPp, type AceVerdict } from "@/lib/agent-arena/logic";
-import type { AceComparison, AceReport, PlaybookRule, RuleStatus } from "@/lib/agent-arena/types";
-import { Pill, SectionHeader, type Tone } from "./ui";
+import {
+  ACE_VERDICT_LABEL,
+  aceSummaryVerdict,
+  aceVerdict,
+  fmtDec,
+  fmtInterval,
+  fmtPct,
+  fmtPp,
+  ruleStatusLabel,
+  type AceVerdict,
+} from "@/lib/agent-arena/logic";
+import type { AceComparison, AceReport, AceSummary, PlaybookRule, RuleStatus } from "@/lib/agent-arena/types";
+import { Pill, SectionHeader, SourceText, type Tone } from "./ui";
 
 const VERDICT_TONE: Record<AceVerdict, Tone> = { mejora: "ok", empeora: "bad", no_concluyente: "warn" };
 const STATUS_TONE: Record<RuleStatus, Tone> = { aprobada: "ok", propuesta: "warn", retirada: "bad" };
 
 interface Props {
-  ace: AceReport;
+  ace: AceReport | AceSummary;
   suiteLabel: (id: string) => string;
   traceToRun: Record<string, string>;
   onOpenTrace: (traceId: string) => void;
 }
 
-export function AcePanel({ ace, suiteLabel, traceToRun, onOpenTrace }: Props) {
+/** Fixtures: reporte detallado por suite. Export real: resumen con un antes/después. */
+export function AcePanel({ ace, ...rest }: Props) {
+  return ace.kind === "resumen" ? <AceSummaryPanel ace={ace} {...rest} /> : <AceDetailPanel ace={ace} {...rest} />;
+}
+
+function AceDetailPanel({ ace, suiteLabel, traceToRun, onOpenTrace }: Props & { ace: AceReport }) {
   const global = ace.comparisons.find((c) => c.scope === "global") ?? ace.comparisons[0];
   const gv = global ? aceVerdict(global) : null;
   const order: RuleStatus[] = ["aprobada", "propuesta", "retirada"];
@@ -89,6 +105,122 @@ export function AcePanel({ ace, suiteLabel, traceToRun, onOpenTrace }: Props) {
         </ul>
       </div>
     </section>
+  );
+}
+
+// --- Resumen del export real ----------------------------------------------------
+
+const f3 = (n: number) => fmtDec(n, 3);
+
+function AceSummaryPanel({ ace, suiteLabel, traceToRun, onOpenTrace }: Props & { ace: AceSummary }) {
+  const v = aceSummaryVerdict(ace);
+  const order: RuleStatus[] = ["aprobada", "propuesta", "retirada"];
+  const rules = [...ace.rules].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+  const unapproved = ace.rules.filter((r) => r.approved_by == null).length;
+  const cand = `${ace.candidate.model}`;
+
+  return (
+    <section id="arena-ace" aria-labelledby="arena-ace-t" className="flex scroll-mt-20 flex-col gap-5">
+      <SectionHeader id="arena-ace-t" eyebrow="03 · Aprendizaje ACE" title="¿Las reglas aprendidas mejoran al agente?">
+        Un Reflector propone reglas cortas a partir de fallos; se miden en el split{" "}
+        <strong className="text-fg">{ace.split}</strong> con el mismo modelo, sin y con reglas. Si el intervalo del cambio
+        toca 0, el resultado es no concluyente: no es una mejora probada.
+      </SectionHeader>
+
+      <div className="card flex flex-wrap items-center gap-x-8 gap-y-3 p-4 sm:p-5">
+        <div>
+          <p className="eyebrow">Puntaje medio · {cand}</p>
+          <p className="mt-1 font-mono text-2xl tabular-nums sm:text-3xl">
+            {f3(ace.before.mean_score)} <span className="text-faint">→</span>{" "}
+            <span className="text-arena">{f3(ace.after.mean_score)}</span>
+          </p>
+          <p className="mt-1 font-mono text-xs text-muted">
+            pass rate {fmtPct(ace.before.pass_rate)} → {fmtPct(ace.after.pass_rate)} · n = {ace.after.n_tasks} tareas
+          </p>
+        </div>
+        <div className="flex flex-col gap-1">
+          <p className="font-mono text-sm tabular-nums">
+            Δ {fmtDec(ace.delta.value, 3, true)} <span className="text-faint">IC95 {fmtInterval(ace.delta.ci95, f3)}</span>
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Pill tone={VERDICT_TONE[v]}>{ACE_VERDICT_LABEL[v]}</Pill>
+            {v === "no_concluyente" ? <span className="text-xs text-muted">el IC cruza 0</span> : null}
+          </div>
+        </div>
+        <DeltaBar ci={ace.delta.ci95} value={ace.delta.value} />
+        <p className="flex basis-full flex-wrap items-center gap-2 text-xs text-faint">
+          <SourceBadge source={ace.candidate.source} compact />
+          {ace.eval_ids.before || ace.eval_ids.after ? (
+            <span>
+              evaluaciones {ace.eval_ids.before ?? "?"} (sin reglas) → {ace.eval_ids.after ?? "?"} (con reglas)
+            </span>
+          ) : null}
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="card p-4 text-sm">
+          <p className="eyebrow mb-2">Tareas de {ace.split} que cambiaron</p>
+          <TaskList title="Arregladas" tone="ok" ids={ace.tasks_fixed} />
+          <TaskList title="Rotas" tone="bad" ids={ace.tasks_broken} />
+        </div>
+        <div className="card p-4 text-sm">
+          <p className="eyebrow mb-2">Costo extra de las reglas</p>
+          <dl className="grid grid-cols-2 gap-2 font-mono text-xs">
+            <Kv k="reglas en el prompt" v={String(ace.rules.length)} />
+            <Kv k="tokens extra de prompt" v={ace.extra_prompt_tokens == null ? "—" : `+${ace.extra_prompt_tokens}`} />
+            <Kv k="costo real extra" v={ace.extra_cost_usd === 0 ? "$0 (local)" : formatUsd(ace.extra_cost_usd)} wide />
+          </dl>
+          <p className="mt-2 text-xs text-faint">
+            El export no trae costo equivalente para las reglas; el modelo corre en local con Ollama.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-lg font-semibold tracking-tight">Reglas evaluadas</h4>
+          {ace.reflector ? (
+            <p className="flex flex-wrap items-center gap-2 text-xs text-faint">
+              Reflector: <code className="font-mono text-muted">{ace.reflector.model}</code>
+              <SourceBadge source={ace.reflector.source} compact />
+            </p>
+          ) : null}
+        </div>
+        <p className="text-sm text-muted">
+          {ace.rules_status_note ?? `${unapproved} de ${ace.rules.length} reglas sin aprobar.`} Ninguna regla sin aprobación
+          humana se presenta como aprobada.
+        </p>
+        <ul className="grid gap-3 md:grid-cols-2">
+          {rules.map((r) => (
+            <RuleCard key={r.id} rule={r} suiteLabel={suiteLabel} traceToRun={traceToRun} onOpenTrace={onOpenTrace} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Barra del IC del cambio con la línea del 0, para ver si lo cruza. */
+function DeltaBar({ ci, value }: { ci: [number, number]; value: number }) {
+  const W = 220;
+  const H = 30;
+  const P = 8;
+  const lo = Math.min(-1, ci[0]);
+  const hi = Math.max(1, ci[1]);
+  const x = (v: number) => P + ((v - lo) / (hi - lo)) * (W - 2 * P);
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="h-auto w-full max-w-56"
+      role="img"
+      aria-label={`Cambio ${fmtDec(value, 3, true)}, IC95 ${fmtInterval(ci, f3)}; la línea punteada es 0`}
+    >
+      <line x1={x(lo)} x2={x(hi)} y1={H / 2} y2={H / 2} className="stroke-border" strokeWidth={4} strokeLinecap="round" />
+      <line x1={x(ci[0])} x2={x(ci[1])} y1={H / 2} y2={H / 2} className="stroke-warn/70" strokeWidth={4} strokeLinecap="round" />
+      <line x1={x(0)} x2={x(0)} y1={2} y2={H - 2} className="stroke-fg" strokeWidth={1} strokeDasharray="2 2" />
+      <circle cx={x(value)} cy={H / 2} r={5} className="fill-arena" />
+    </svg>
   );
 }
 
@@ -223,14 +355,21 @@ function RuleCard({
     <li className={`card flex min-w-0 flex-col gap-3 p-4 ${retired ? "border-dashed" : ""}`}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs text-faint">{rule.id}</span>
-        <Pill tone={STATUS_TONE[rule.status]}>{rule.status}</Pill>
-        <span className="text-xs text-faint">{suiteLabel(rule.suite)}</span>
+        <Pill tone={STATUS_TONE[rule.status]}>{ruleStatusLabel(rule)}</Pill>
+        {rule.suite ? <span className="text-xs text-faint">{suiteLabel(rule.suite)}</span> : null}
         <span className="ml-auto font-mono text-[11px] text-faint" title="Caracteres (máximo 200)">
           {rule.text.length}/200
         </span>
       </div>
       <p className={`text-sm ${retired ? "text-muted line-through decoration-bad/60" : ""}`}>{rule.text}</p>
       {rule.retired_reason ? <p className="text-xs text-bad">{rule.retired_reason}</p> : null}
+      {rule.proposed_by ? (
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-faint">
+          propuesta por <code className="font-mono text-muted">{rule.proposed_by.model}</code>
+          {rule.approved_by !== undefined ? <span>· aprobada por: {rule.approved_by ?? "nadie todavía"}</span> : null}
+          <SourceText source={rule.proposed_by.source} />
+        </p>
+      ) : null}
 
       <div className="flex items-center gap-3 font-mono text-xs">
         <span className="text-ok">ayudó {rule.helped}</span>

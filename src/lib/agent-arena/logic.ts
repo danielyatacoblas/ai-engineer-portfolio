@@ -1,7 +1,7 @@
 // Lógica pura de la demo de agent-arena. Sin React ni acceso a disco: se prueba con vitest.
 
 import { isPaidProvider, sourceKind, type Trace } from "@/lib/contract";
-import type { AceComparison, Interval, LeaderboardRow, RunCandidate } from "./types";
+import type { AceComparison, Estimate, Interval, JudgeSummary, LeaderboardRow, PlaybookRule, RunCandidate } from "./types";
 
 // ---------------------------------------------------------------------------
 // Pendiente vs. corrida real
@@ -30,10 +30,16 @@ export function candidateState(candidate: RunCandidate, trace: Trace | null | un
   return { kind: "ready", trace };
 }
 
-/** Una fila del leaderboard solo muestra números si no es un proveedor de pago sin corrida live. */
-export function isRowPending(row: Pick<LeaderboardRow, "provider" | "source" | "pass_rate">): boolean {
+/**
+ * Una fila del leaderboard solo muestra números si no es un proveedor de pago sin corrida live.
+ * También queda pendiente si el export la marca así o si no trae ni pass rate ni puntaje.
+ */
+export function isRowPending(
+  row: Pick<LeaderboardRow, "provider" | "source" | "pass_rate"> & Partial<Pick<LeaderboardRow, "score" | "status">>,
+): boolean {
   if (isPaidProvider(row.provider) && sourceKind(row.source) !== "live") return true;
-  return row.pass_rate == null;
+  if (row.status === "pendiente") return true;
+  return row.pass_rate == null && row.score == null;
 }
 
 // ---------------------------------------------------------------------------
@@ -84,6 +90,21 @@ export function aceVerdict(c: Pick<AceComparison, "delta" | "higher_is_better">)
   return up === c.higher_is_better ? "mejora" : "empeora";
 }
 
+/**
+ * Veredicto del resumen ACE del export real (puntaje medio, más alto es mejor).
+ * Si el export dice que no es concluyente, se respeta; si el IC cruza 0, tampoco lo es.
+ */
+export function aceSummaryVerdict(s: { delta: Estimate; conclusive?: boolean | null }): AceVerdict {
+  if (s.conclusive === false) return "no_concluyente";
+  return aceVerdict({ delta: s.delta, higher_is_better: true });
+}
+
+/** Rótulo de una regla: una propuesta sin aprobador explícito se dice tal cual. */
+export function ruleStatusLabel(rule: Pick<PlaybookRule, "status" | "approved_by">): string {
+  if (rule.status === "propuesta" && rule.approved_by === null) return "propuesta, sin aprobar";
+  return rule.status;
+}
+
 export const ACE_VERDICT_LABEL: Record<AceVerdict, string> = {
   mejora: "mejora",
   empeora: "empeora",
@@ -107,6 +128,14 @@ export const KAPPA_LABEL: Record<KappaLevel, string> = {
   con_reserva: "confiable con reserva",
   no_confiable: "juez no confiable",
 };
+
+export const JUDGE_PENDING_LABEL = "pendiente de etiquetas humanas";
+
+/** Estado del juez en el resumen del export: sin kappa no hay veredicto. */
+export function judgeSummaryLabel(j: Pick<JudgeSummary, "kappa" | "ci95" | "status">, threshold = 0.6): string {
+  if (j.status === "pendiente_etiquetas" || j.kappa == null) return JUDGE_PENDING_LABEL;
+  return KAPPA_LABEL[kappaVerdict(j.kappa, j.ci95, threshold)];
+}
 
 // ---------------------------------------------------------------------------
 // Comparador
@@ -153,6 +182,13 @@ export function maxSteps(traces: Trace[]): number {
 
 export function fmtNum(n: number, digits = 2): string {
   return n.toFixed(digits).replace(".", ",");
+}
+
+/** Decimal con signo menos tipográfico (−); con `plus`, los positivos llevan "+". */
+export function fmtDec(n: number, digits = 3, plus = false): string {
+  const s = fmtNum(Math.abs(n), digits);
+  if (n < 0 && s !== fmtNum(0, digits)) return `−${s}`;
+  return plus && n > 0 ? `+${s}` : s;
 }
 
 export function fmtPct(n: number | null | undefined, digits = 1): string {
