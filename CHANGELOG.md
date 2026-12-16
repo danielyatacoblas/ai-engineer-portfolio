@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format based on Keep a 
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-15
+
+### Changed
+- Agent Arena is public on GitHub: its page and links now point to `danielyatacoblas/agent-arena`, and its page plays the v0.1.1 demo video.
+- Agent Arena demo data re-synced from its v0.1.1 export (same results, manifest version 0.1.1).
+
 ## [0.1.3] - 2026-12-15
 
 ### Changed
