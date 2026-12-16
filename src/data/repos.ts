@@ -13,7 +13,7 @@ export interface RepoInfo {
 
 export const REPOS = {
   "agent-forge": { name: "agent-forge", published: true },
-  ragmark: { name: "ragmark", published: false },
+  ragmark: { name: "ragmark", published: true },
   "bot-gateway": { name: "bot-gateway", published: true },
   "agent-arena": { name: "agent-arena", published: false },
   /** Este sitio. */
