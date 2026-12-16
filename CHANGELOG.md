@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format based on Keep a 
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-15
+
+### Changed
+- ragmark is public on GitHub: its page and links now point to `danielyatacoblas/ragmark`, and its page plays the v0.1.1 demo video.
+
 ## [0.1.2] - 2026-12-05
 
 ### Added
